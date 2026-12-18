@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.kaamwalikhata.app.R
 import com.kaamwalikhata.app.container
 import com.kaamwalikhata.app.data.Role
+import com.kaamwalikhata.app.data.QtyUnit
 import com.kaamwalikhata.app.data.Settings
 import com.kaamwalikhata.app.data.Snapshot
 import com.kaamwalikhata.app.data.toInt
@@ -51,7 +52,8 @@ fun Recap(snap: Snapshot, settings: Settings, today: LocalDate) {
 
     val paid = settled.sumOf { it.second.paidPaise }
     val came = settled.filter { !it.first.isVendor }.map { it.first.person.name to it.second.daysWorkedHalf }
-    val milk = snap.all.filter { it.person.role == Role.MILK }
+    // Milk counted in litres only (litre or half-litre packets), so the total reads in one unit.
+    val milk = snap.all.filter { it.person.role == Role.MILK && (it.person.unit ?: QtyUnit.LITRE).let { u -> u == QtyUnit.LITRE || u == QtyUnit.HALF_LITRE_PACKET } }
     val milkNow = milk.sumOf { if (it.isEmployedOn(prev.atEndOfMonth()) || it.settlementFor(prev) != null) it.computeForSettlement(prev).totalQtyMilli else 0L }
     val before = prev.minusMonths(1)
     val milkBefore = milk.sumOf { b -> if (b.isEmployedOn(before.atEndOfMonth())) b.computeForSettlement(before).totalQtyMilli else 0L }
@@ -80,15 +82,15 @@ fun Recap(snap: Snapshot, settings: Settings, today: LocalDate) {
                     1 -> {
                         Text(stringResource(R.string.recap_attendance), style = MaterialTheme.typography.titleMedium)
                         came.take(6).forEach { (n, h) ->
-                            Text("🌼 " + stringResource(R.string.recap_came, n, halves(h)), style = MaterialTheme.typography.bodyLarge)
+                            Text("🌼 " + stringResource(R.string.recap_came, n, ctx.daysText(h)), style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                     else -> {
                         Text("🥛", style = MaterialTheme.typography.displaySmall)
-                        Text(stringResource(R.string.recap_milk, qty(milkNow) + " L"), style = MaterialTheme.typography.headlineSmall)
+                        Text(stringResource(R.string.recap_milk, ctx.qtyWithUnit(milkNow, QtyUnit.LITRE)), style = MaterialTheme.typography.headlineSmall)
                         if (milkBefore > 0) {
                             val d = milkNow - milkBefore
-                            Text(stringResource(R.string.recap_milk_change, (if (d >= 0) "+" else "−") + qty(kotlin.math.abs(d)) + " L"))
+                            Text(stringResource(R.string.recap_milk_change, (if (d >= 0) "+" else "−") + ctx.qtyWithUnit(kotlin.math.abs(d), QtyUnit.LITRE)))
                         }
                     }
                 }

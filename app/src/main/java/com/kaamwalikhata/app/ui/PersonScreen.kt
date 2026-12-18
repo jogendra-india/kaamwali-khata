@@ -331,7 +331,7 @@ private fun Summary(b: PersonBundle, month: YearMonth, today: LocalDate) {
         Column(Modifier.padding(16.dp)) {
             AmountLine(stringResource(R.string.sum_earned), rupees(s?.let { it.baseEarnedPaise - it.leaveDeductionPaise + it.offDayPayPaise } ?: r.earnedPaise))
             if (b.isVendor) {
-                AmountLine(stringResource(R.string.sum_qty), qty(r.totalQtyMilli) + " " + stringResource((b.person.unit ?: QtyUnit.LITRE).labelRes()))
+                AmountLine(stringResource(R.string.sum_qty), ctx.qtyWithUnit(r.totalQtyMilli, b.person.unit ?: QtyUnit.LITRE))
             } else if (r.allowanceHalf > 0 || r.leaveUsedHalf > 0) {
                 AmountLine(
                     stringResource(R.string.sum_leave),
@@ -365,13 +365,14 @@ private fun Summary(b: PersonBundle, month: YearMonth, today: LocalDate) {
 /** One plain sentence on how earned pay was worked out. */
 fun maths(ctx: android.content.Context, b: PersonBundle, r: com.kaamwalikhata.payroll.MonthResult, month: YearMonth): String {
     val rate = rupees(b.rateOn(month.atEndOfMonth()))
+    val unit = b.person.unit ?: QtyUnit.LITRE
     return when (r.payType) {
         PayType.MONTHLY -> {
             val employed = r.days.count { it.resolved != Resolved.NOT_EMPLOYED }
             ctx.getString(R.string.maths_monthly, rupees(r.basePaise), employed.toString(), month.lengthOfMonth().toString())
         }
-        PayType.DAILY -> ctx.getString(R.string.maths_daily, halves(r.daysWorkedHalf), rate)
-        PayType.PER_UNIT -> ctx.getString(R.string.maths_unit, qty(r.totalQtyMilli), rate)
+        PayType.DAILY -> ctx.getString(R.string.maths_daily, ctx.daysText(r.daysWorkedHalf), rate)
+        PayType.PER_UNIT -> ctx.getString(R.string.maths_unit, ctx.qtyWithUnit(r.totalQtyMilli, unit), ctx.getString(R.string.per_unit_line, rate, ctx.getString(if (unit == QtyUnit.HALF_LITRE_PACKET) R.string.unit_litre else unit.labelRes())))
     }
 }
 

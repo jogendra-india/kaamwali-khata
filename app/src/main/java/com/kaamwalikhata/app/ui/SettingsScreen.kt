@@ -194,14 +194,15 @@ fun SettingsScreen(nav: Nav, onLanguage: (String) -> Unit, onLockTurnedOn: () ->
                 title = { Text(stringResource(R.string.wipe_title)) },
                 text = {
                     Column {
-                        Text(stringResource(R.string.wipe_body))
+                        Text(stringResource(R.string.wipe_body, word))
                         Spacer(Modifier.height(8.dp))
-                        OutlinedTextField(value = typed, onValueChange = { typed = it }, singleLine = true)
+                        OutlinedTextField(value = typed, onValueChange = { typed = it }, singleLine = true, label = { Text(word) })
                     }
                 },
                 confirmButton = {
                     TextButton(
-                        enabled = typed.trim().equals(word, ignoreCase = true),
+                        // The Hindi word or the Latin MITAO both work, whatever keyboard is in use.
+                        enabled = typed.trim().let { it.equals(word, ignoreCase = true) || it.equals("MITAO", ignoreCase = true) },
                         onClick = {
                             dialog = null
                             scope.launch {

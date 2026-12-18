@@ -151,7 +151,6 @@
     <string name="archive">Move to past helpers</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
-    <string name="half_days_value">%1$s days</string>
 
     <!-- S5 -->
     <string name="per_month">%1$s / month</string>
@@ -246,7 +245,7 @@
     <string name="close">Close</string>
     <string name="expand_maths">How was this worked out?</string>
     <string name="maths_monthly">%1$s for %2$s employed days of %3$s</string>
-    <string name="maths_daily">%1$s days at %2$s</string>
+    <string name="maths_daily">%1$s at %2$s a day</string>
     <string name="maths_unit">%1$s at %2$s</string>
 
     <!-- S9 slip (app language strings for the preview chrome) -->
@@ -320,8 +319,8 @@
     <string name="import_done">Data restored</string>
     <string name="import_bad">This is not a Kaamwali Khata backup file.</string>
     <string name="wipe_title">Delete all data?</string>
-    <string name="wipe_body">Type MITAO to delete every helper, day and payment from this phone.</string>
-    <string name="wipe_word" translatable="false">MITAO</string>
+    <string name="wipe_body">Type %1$s to delete every helper, day and payment from this phone.</string>
+    <string name="wipe_word">MITAO</string>
     <string name="wipe_done">All data deleted</string>
 
     <!-- S14 -->
@@ -334,7 +333,7 @@
     <string name="recap_paid">%1$s paid in %2$s</string>
     <string name="recap_people">to %1$s</string>
     <string name="recap_attendance">Attendance</string>
-    <string name="recap_came">%1$s came %2$s days</string>
+    <string name="recap_came">%1$s came %2$s</string>
     <string name="recap_milk">%1$s of milk</string>
     <string name="recap_milk_change">%1$s compared with last month</string>
     <string name="recap_next">Next</string>
@@ -395,4 +394,50 @@
     </plurals>
     <string name="crash_body">Share the report with the developer so it can be fixed. It has the error and phone model only, no names or money.</string>
     <string name="crash_clear">Clear</string>
+    <string name="status_owes">Owes you</string>
+    <string name="celebrate_partial">%1$s paid for %2$s, %3$s next month</string>
+    <string name="celebrate_stamp_partial">Paid</string>
+    <string name="saved_nothing_paid">Saved. %1$s goes to next month.</string>
+    <string name="save_needs">Add a name, a job and the amount to save.</string>
+    <string name="qty_and_packets">%1$s · %2$s</string>
+    <plurals name="and_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
+    <plurals name="unit_n_litre">
+        <item quantity="one">%1$s litre</item>
+        <item quantity="other">%1$s litres</item>
+    </plurals>
+    <plurals name="unit_n_packet">
+        <item quantity="one">%1$s packet</item>
+        <item quantity="other">%1$s packets</item>
+    </plurals>
+    <plurals name="unit_n_can">
+        <item quantity="one">%1$s can</item>
+        <item quantity="other">%1$s cans</item>
+    </plurals>
+    <plurals name="unit_n_piece">
+        <item quantity="one">%1$s piece</item>
+        <item quantity="other">%1$s pieces</item>
+    </plurals>
+    <plurals name="unit_n_kg">
+        <item quantity="one">%1$s kg</item>
+        <item quantity="other">%1$s kg</item>
+    </plurals>
+    <plurals name="unit_w_litre">
+        <item quantity="one">litre</item>
+        <item quantity="other">litres</item>
+    </plurals>
+    <plurals name="unit_w_can">
+        <item quantity="one">can</item>
+        <item quantity="other">cans</item>
+    </plurals>
+    <plurals name="unit_w_piece">
+        <item quantity="one">piece</item>
+        <item quantity="other">pieces</item>
+    </plurals>
+    <plurals name="unit_w_kg">
+        <item quantity="one">kg</item>
+        <item quantity="other">kg</item>
+    </plurals>
 </resources>

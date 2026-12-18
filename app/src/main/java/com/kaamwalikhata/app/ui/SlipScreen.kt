@@ -124,7 +124,7 @@ fun slipModel(l: Context, b: PersonBundle, month: YearMonth, household: String?)
     fun line(label: String, value: String) { rows += SlipRow(label, value) }
     if (b.isVendor) {
         val unit = b.person.unit ?: QtyUnit.LITRE
-        line(l.getString(R.string.slip_qty), qty(r.totalQtyMilli) + " " + l.getString(unit.labelRes()))
+        line(l.getString(R.string.slip_qty), l.qtyWithUnit(r.totalQtyMilli, unit))
     } else {
         line(l.getString(R.string.slip_days), l.daysText(s?.daysWorkedHalf ?: r.daysWorkedHalf))
         if ((s?.leaveUsedHalf ?: r.leaveUsedHalf) > 0) line(l.getString(R.string.slip_leave), l.daysText(s?.leaveUsedHalf ?: r.leaveUsedHalf))

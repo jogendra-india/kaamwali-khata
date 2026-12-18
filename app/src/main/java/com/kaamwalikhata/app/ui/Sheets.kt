@@ -138,7 +138,7 @@ fun DaySheet(bundle: PersonBundle, date: LocalDate, onDismiss: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     QtyStepper(qtyMilli, step, { qtyMilli = it; choice = DayChoice.PRESENT })
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource((bundle.person.unit ?: QtyUnit.LITRE).labelRes()))
+                    Text(ctx.unitWord(qtyMilli.toLong(), bundle.person.unit ?: QtyUnit.LITRE))
                 }
                 OutlinedButton(
                     onClick = { qtyMilli = 0; choice = DayChoice.ABSENT },

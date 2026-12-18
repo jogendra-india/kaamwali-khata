@@ -44,9 +44,13 @@ import com.kaamwalikhata.app.ui.theme.Khata
 import java.time.LocalDate
 import java.time.YearMonth
 
-enum class RowStatus { BAAKI, POORA, AAGE }
+/** BAAKI: still to pay. OWES: not settled, and their advance is more than the pay (nothing is due to them). */
+enum class RowStatus { BAAKI, OWES, POORA, AAGE }
 
-data class MonthRow(val b: PersonBundle, val amountPaise: Long, val status: RowStatus, val qtyMilli: Long)
+data class MonthRow(val b: PersonBundle, val amountPaise: Long, val status: RowStatus, val qtyMilli: Long) {
+    /** The amount beside the status: what they owe is shown as a plain amount next to "Owes you". */
+    val shownPaise: Long get() = if (status == RowStatus.OWES) -amountPaise else amountPaise
+}
 
 /** One row per person who worked in [month] or has a settlement for it. */
 fun monthRows(snap: Snapshot, month: YearMonth, today: LocalDate): List<MonthRow> =
@@ -57,7 +61,7 @@ fun monthRows(snap: Snapshot, month: YearMonth, today: LocalDate): List<MonthRow
         if (s == null && b.isClosed(month)) return@mapNotNull null
         when {
             s != null -> MonthRow(b, s.paidPaise, if (s.carryOutPaise == 0L) RowStatus.POORA else RowStatus.AAGE, r.totalQtyMilli)
-            else -> MonthRow(b, r.payablePaise, RowStatus.BAAKI, r.totalQtyMilli)
+            else -> MonthRow(b, r.payablePaise, if (r.payablePaise < 0) RowStatus.OWES else RowStatus.BAAKI, r.totalQtyMilli)
         }
     }
 
@@ -72,9 +76,10 @@ fun MonthScreen(nav: Nav) {
     var monthInt by rememberSaveable { mutableStateOf(current.year * 100 + current.monthValue) }
     val month = monthInt.toMonth()
     val rows = remember(s, month) { monthRows(s, month, today) }
-    val paid = rows.filter { it.status != RowStatus.BAAKI }.sumOf { it.amountPaise }
-    val pending = rows.filter { it.status == RowStatus.BAAKI }.sumOf { maxOf(0L, it.amountPaise) }
-    val total = paid + pending
+    val totals = monthTotals(rows)
+    val paid = totals.paidPaise
+    val pending = totals.pendingPaise
+    val total = totals.totalPaise
     val lastDay = minOf(today, month.atEndOfMonth())
     val fullMonth = month.isBefore(current) && recordedInMonth(s, month, today) == month.lengthOfMonth()
     val helpers = rows.filter { !it.b.isVendor }
@@ -123,7 +128,7 @@ fun MonthScreen(nav: Nav) {
         }
         if (rows.isEmpty()) {
             item { Text(stringResource(R.string.empty_month), modifier = Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        } else if (rows.all { it.status != RowStatus.BAAKI }) {
+        } else if (rows.none { it.status == RowStatus.BAAKI || it.status == RowStatus.OWES }) {
             item { Text("🎉 " + stringResource(R.string.all_settled), color = Khata.colors.present) }
         }
         items(helpers, key = { it.b.id }) { row -> PersonRow(row) { nav.person(row.b.id, month) } }
@@ -157,6 +162,7 @@ private fun PersonRow(row: MonthRow, onClick: () -> Unit) {
     val ctx = LocalContext.current
     val (label, color) = when (row.status) {
         RowStatus.BAAKI -> stringResource(R.string.status_baaki) to Khata.colors.marigold
+        RowStatus.OWES -> stringResource(R.string.status_owes) to Khata.colors.absent
         RowStatus.POORA -> stringResource(R.string.status_poora) to Khata.colors.present
         RowStatus.AAGE -> stringResource(R.string.status_aage) to Khata.colors.teal
     }
@@ -168,31 +174,32 @@ private fun PersonRow(row: MonthRow, onClick: () -> Unit) {
                 Text(row.b.person.name, style = MaterialTheme.typography.titleMedium)
                 if (row.b.isVendor) {
                     val unit = row.b.person.unit ?: QtyUnit.LITRE
-                    Text(qty(row.qtyMilli) + " " + ctx.getString(unit.labelRes()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(ctx.qtyWithUnit(row.qtyMilli, unit), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(rupees(row.amountPaise), style = MaterialTheme.typography.titleMedium)
+                Text(rupees(row.shownPaise), style = MaterialTheme.typography.titleMedium)
                 Surface(color = color.copy(alpha = 0.18f), shape = RoundedCornerShape(50)) {
-                    Text(label, color = if (row.status == RowStatus.BAAKI) MaterialTheme.colorScheme.onSurface else color, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp))
+                    Text(label, color = if (row.status == RowStatus.BAAKI || row.status == RowStatus.OWES) MaterialTheme.colorScheme.onSurface else color, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp))
                 }
             }
         }
     }
 }
 
-private fun monthSummary(ctx: android.content.Context, month: YearMonth, rows: List<MonthRow>, total: Long): String {
+internal fun monthSummary(ctx: android.content.Context, month: YearMonth, rows: List<MonthRow>, total: Long): String {
     val sb = StringBuilder()
     sb.append("*").append(ctx.monthYear(month)).append("*\n")
     rows.forEach { r ->
         val st = ctx.getString(
             when (r.status) {
                 RowStatus.BAAKI -> R.string.status_baaki
+                RowStatus.OWES -> R.string.status_owes
                 RowStatus.POORA -> R.string.status_poora
                 RowStatus.AAGE -> R.string.status_aage
             },
         )
-        sb.append(r.b.person.name).append(": ").append(rupees(r.amountPaise)).append(" (").append(st).append(")\n")
+        sb.append(r.b.person.name).append(": ").append(rupees(r.shownPaise)).append(" (").append(st).append(")\n")
     }
     sb.append('\n').append(ctx.getString(R.string.month_total, rupees(total)))
     sb.append("\n\n_").append(ctx.getString(R.string.slip_footer)).append("_")

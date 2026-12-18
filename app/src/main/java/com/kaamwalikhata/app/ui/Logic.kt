@@ -34,16 +34,20 @@ fun streak(snap: Snapshot, today: LocalDate): Int {
     return n
 }
 
-/** Live payable for this month across active people (Today footer). */
-fun monthSoFar(snap: Snapshot, month: YearMonth, today: LocalDate): Long =
-    snap.active.sumOf { b -> monthPayable(b, month, today) }
-
-fun monthPayable(b: PersonBundle, month: YearMonth, today: LocalDate): Long {
-    b.settlementFor(month)?.let { return 0 }
-    if (b.isClosed(month)) return 0
-    val r = b.computeLive(month, today)
-    return if (r.employed || r.carryInPaise != 0L) r.payablePaise else 0
+/** Paid and still-to-pay for a month, the same numbers the Month tab shows. */
+data class MonthTotals(val paidPaise: Long, val pendingPaise: Long) {
+    val totalPaise: Long get() = paidPaise + pendingPaise
 }
+
+fun monthTotals(rows: List<MonthRow>): MonthTotals = MonthTotals(
+    paidPaise = rows.filter { it.status == RowStatus.POORA || it.status == RowStatus.AAGE }.sumOf { it.amountPaise },
+    // Someone whose advance is bigger than their pay owes you; that never lowers what others are due.
+    pendingPaise = rows.filter { it.status == RowStatus.BAAKI }.sumOf { maxOf(0L, it.amountPaise) },
+)
+
+/** Today footer: the month's total so far, matching the Month tab's "This month in all". */
+fun monthSoFar(snap: Snapshot, month: YearMonth, today: LocalDate): Long =
+    monthTotals(monthRows(snap, month, today)).totalPaise
 
 /** People sorted the way the user arranged them, then by name. */
 fun sorted(list: List<PersonBundle>): List<PersonBundle> =

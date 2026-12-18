@@ -353,7 +353,7 @@ private fun PersonCard(
                                 onChange = { q -> write(if (q == 0) DayStatus.ABSENT else DayStatus.PRESENT, q, R.string.saved) },
                             )
                             Spacer(Modifier.width(12.dp))
-                            Text(stringResource(unit.labelRes()), maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyLarge)
+                            Text(ctx.unitWord(info.qtyMilli.toLong(), unit), maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyLarge)
                         }
                         OutlinedButton(
                             onClick = { tap(); write(DayStatus.ABSENT, 0, R.string.marked_absent) },

@@ -149,13 +149,17 @@ object Reminders {
     fun autoToday(snap: Snapshot, today: LocalDate) =
         snap.onDate(today).filter { it.isScheduled(today) && it.dayEntry(today) == null }
 
-    /** "Neha, Raju and Milk" with up to three names. */
+    /** "Neha, Raju and Milk"; past three names, "Neha, Raju, Milk and 2 more", so nobody is silently left out. */
     fun names(c: Context, list: List<String>): String {
-        val shown = list.take(3)
-        return when (shown.size) {
+        if (list.size > 3) {
+            val rest = list.size - 3
+            return list.take(3).joinToString(", ") + " " + c.getString(R.string.and_word) + " " +
+                c.resources.getQuantityString(R.plurals.and_more, rest, rest)
+        }
+        return when (list.size) {
             0 -> ""
-            1 -> shown[0]
-            else -> shown.dropLast(1).joinToString(", ") + " " + c.getString(R.string.and_word) + " " + shown.last()
+            1 -> list[0]
+            else -> list.dropLast(1).joinToString(", ") + " " + c.getString(R.string.and_word) + " " + list.last()
         }
     }
 }

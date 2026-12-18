@@ -138,7 +138,6 @@
     <string name="archive">पुराने हेल्पर्स में भेजें</string>
     <string name="cancel">रद्द करें</string>
     <string name="delete">हटाएँ</string>
-    <string name="half_days_value">%1$s दिन</string>
 
     <string name="per_month">%1$s / महीना</string>
     <string name="per_day">%1$s / दिन</string>
@@ -228,7 +227,7 @@
     <string name="close">बंद करें</string>
     <string name="expand_maths">यह कैसे बना?</string>
     <string name="maths_monthly">%3$s में से %2$s काम के दिनों के लिए %1$s</string>
-    <string name="maths_daily">%2$s के हिसाब से %1$s दिन</string>
+    <string name="maths_daily">%2$s रोज़ के हिसाब से %1$s</string>
     <string name="maths_unit">%2$s के हिसाब से %1$s</string>
 
     <string name="slip_title">पर्ची</string>
@@ -297,7 +296,7 @@
     <string name="import_done">डेटा वापस आ गया</string>
     <string name="import_bad">यह कामवाली खाता की बैकअप फ़ाइल नहीं है।</string>
     <string name="wipe_title">सारा डेटा मिटाएँ?</string>
-    <string name="wipe_body">इस फ़ोन से हर हेल्पर, दिन और भुगतान मिटाने के लिए MITAO लिखें।</string>
+    <string name="wipe_body">इस फ़ोन से हर हेल्पर, दिन और भुगतान मिटाने के लिए %1$s लिखें।</string>
     <string name="wipe_done">सारा डेटा मिट गया</string>
 
     <string name="lock_title">कामवाली खाता लॉक है</string>
@@ -308,7 +307,7 @@
     <string name="recap_paid">%2$s में %1$s दिए</string>
     <string name="recap_people">%1$s को</string>
     <string name="recap_attendance">हाज़िरी</string>
-    <string name="recap_came">%1$s %2$s दिन आए</string>
+    <string name="recap_came">%1$s %2$s आए</string>
     <string name="recap_milk">%1$s दूध</string>
     <string name="recap_milk_change">पिछले महीने से %1$s</string>
     <string name="recap_next">आगे</string>
@@ -368,4 +367,51 @@
     </plurals>
     <string name="crash_body">ठीक करवाने के लिए रिपोर्ट डेवलपर को भेजें। इसमें सिर्फ़ गड़बड़ी और फ़ोन का मॉडल है, कोई नाम या पैसे नहीं।</string>
     <string name="crash_clear">मिटाएँ</string>
+    <string name="wipe_word">मिटाओ</string>
+    <string name="status_owes">आपको मिलेंगे</string>
+    <string name="celebrate_partial">%2$s के %1$s दिए, %3$s अगले महीने</string>
+    <string name="celebrate_stamp_partial">दिया</string>
+    <string name="saved_nothing_paid">सेव हो गया। %1$s अगले महीने में जुड़ेंगे।</string>
+    <string name="save_needs">सेव करने के लिए नाम, काम और रकम भरें।</string>
+    <string name="qty_and_packets">%1$s · %2$s</string>
+    <plurals name="and_more">
+        <item quantity="one">%1$d अन्य</item>
+        <item quantity="other">%1$d अन्य</item>
+    </plurals>
+    <plurals name="unit_n_litre">
+        <item quantity="one">%1$s लीटर</item>
+        <item quantity="other">%1$s लीटर</item>
+    </plurals>
+    <plurals name="unit_n_packet">
+        <item quantity="one">%1$s पैकेट</item>
+        <item quantity="other">%1$s पैकेट</item>
+    </plurals>
+    <plurals name="unit_n_can">
+        <item quantity="one">%1$s कैन</item>
+        <item quantity="other">%1$s कैन</item>
+    </plurals>
+    <plurals name="unit_n_piece">
+        <item quantity="one">%1$s पीस</item>
+        <item quantity="other">%1$s पीस</item>
+    </plurals>
+    <plurals name="unit_n_kg">
+        <item quantity="one">%1$s किलो</item>
+        <item quantity="other">%1$s किलो</item>
+    </plurals>
+    <plurals name="unit_w_litre">
+        <item quantity="one">लीटर</item>
+        <item quantity="other">लीटर</item>
+    </plurals>
+    <plurals name="unit_w_can">
+        <item quantity="one">कैन</item>
+        <item quantity="other">कैन</item>
+    </plurals>
+    <plurals name="unit_w_piece">
+        <item quantity="one">पीस</item>
+        <item quantity="other">पीस</item>
+    </plurals>
+    <plurals name="unit_w_kg">
+        <item quantity="one">किलो</item>
+        <item quantity="other">किलो</item>
+    </plurals>
 </resources>

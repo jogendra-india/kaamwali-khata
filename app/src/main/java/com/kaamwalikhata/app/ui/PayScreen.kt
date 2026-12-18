@@ -79,6 +79,7 @@ fun PayScreen(nav: Nav, personId: String, month: YearMonth) {
     val today = remember { LocalDate.now() }
     var celebrate by remember { mutableStateOf<Long?>(null) }
     var busy by remember { mutableStateOf(false) }
+    val undo = LocalUndo.current
 
     val b = snap?.byId(personId)
     if (b == null) {
@@ -146,7 +147,16 @@ fun PayScreen(nav: Nav, personId: String, month: YearMonth) {
                     scope.launch {
                         val id = c.repo.closeMonth(personId, month, paid ?: 0L, mode, today)
                         busy = false
-                        if (id != null) celebrate = paid ?: 0L
+                        if (id != null) {
+                            val amount = paid ?: 0L
+                            // Nothing was handed over: no "Settled!" stamp, just say where the money went (no false "paid").
+                            if (amount == 0L) {
+                                undo?.show(if (payable > 0) ctx.getString(R.string.saved_nothing_paid, rupees(payable)) else ctx.getString(R.string.saved))
+                                nav.back()
+                            } else {
+                                celebrate = amount
+                            }
+                        }
                     }
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
@@ -156,7 +166,9 @@ fun PayScreen(nav: Nav, personId: String, month: YearMonth) {
     celebrate?.let { amount ->
         Celebration(
             amount = amount,
-            summary = stringResource(R.string.celebrate_summary, ctx.monthLong(month.monthValue), rupees(amount)),
+            summary = if (amount < payable) stringResource(R.string.celebrate_partial, rupees(amount), ctx.monthLong(month.monthValue), rupees(payable - amount))
+            else stringResource(R.string.celebrate_summary, ctx.monthLong(month.monthValue), rupees(amount)),
+            stamp = stringResource(if (amount < payable) R.string.celebrate_stamp_partial else R.string.celebrate_stamp),
             chime = settings?.chimeOn == true,
             onShare = { nav.slip(personId, month, replacePay = true) },
             onClose = { celebrate = null; nav.back() },
@@ -201,7 +213,7 @@ private class Petal(val x: Float, val speed: Float, val sway: Float, val size: F
 
 /** Marigold petals, a count-up and a stamp, at most 1.5 s, tap to dismiss (AC-29). */
 @Composable
-private fun Celebration(amount: Long, summary: String, chime: Boolean, onShare: () -> Unit, onClose: () -> Unit) {
+private fun Celebration(amount: Long, summary: String, stamp: String, chime: Boolean, onShare: () -> Unit, onClose: () -> Unit) {
     val reduce = animationsOff()
     val progress = remember { Animatable(if (reduce) 1f else 0f) }
     val petals = remember { List(36) { Petal(Random.nextFloat(), 0.7f + Random.nextFloat() * 0.6f, Random.nextFloat() * 40f, 8f + Random.nextFloat() * 10f, Random.nextFloat() * 360f, Random.nextFloat() * 0.3f) } }
@@ -259,7 +271,7 @@ private fun Celebration(amount: Long, summary: String, chime: Boolean, onShare: 
                     modifier = Modifier.rotate(-6f),
                 ) {
                     Text(
-                        stringResource(R.string.celebrate_stamp),
+                        stamp,
                         color = androidx.compose.ui.graphics.Color.White,
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge,

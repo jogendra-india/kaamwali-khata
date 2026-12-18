@@ -164,8 +164,8 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                     onValueChange = { name = it.take(40) },
                     label = { Text(stringResource(R.string.field_name) + " *") },
                     singleLine = true,
-                    isError = tried && !nameOk,
-                    supportingText = if (tried && !nameOk) { { Text(stringResource(R.string.err_name)) } } else null,
+                    isError = (tried || name.isNotEmpty()) && !nameOk,
+                    supportingText = if ((tried || name.isNotEmpty()) && !nameOk) { { Text(stringResource(R.string.err_name)) } } else null,
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(
@@ -228,8 +228,8 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                 },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.headlineSmall,
-                isError = tried && !amountOk,
-                supportingText = if (tried && !amountOk) { { Text(stringResource(R.string.err_amount)) } } else null,
+                isError = (tried || amount.isNotEmpty()) && !amountOk,
+                supportingText = if ((tried || amount.isNotEmpty()) && !amountOk) { { Text(stringResource(R.string.err_amount)) } } else null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -262,7 +262,11 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                 }
                 Text(stringResource(R.string.field_default_qty), style = MaterialTheme.typography.titleSmall)
                 val step = if (unit == QtyUnit.LITRE || unit == QtyUnit.KG) 250 else unit.stepMilli
-                QtyStepper(qtyMilli, step, { qtyMilli = it.coerceIn(step, 50_000) })
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    QtyStepper(qtyMilli, step, { qtyMilli = it.coerceIn(step, 50_000) })
+                    Spacer(Modifier.width(12.dp))
+                    Text(ctx.unitWord(qtyMilli.toLong(), unit), maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyLarge)
+                }
             }
 
             Text(stringResource(R.string.field_weekly_off), style = MaterialTheme.typography.titleSmall)
@@ -288,8 +292,8 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                 onValueChange = { phone = it.filter { ch -> ch.isDigit() || ch == '+' || ch == ' ' }.take(16) },
                 label = { Text(stringResource(R.string.field_phone)) },
                 singleLine = true,
-                isError = tried && !phoneOk,
-                supportingText = if (tried && !phoneOk) { { Text(stringResource(R.string.err_phone)) } } else null,
+                isError = !phoneOk,
+                supportingText = if (!phoneOk) { { Text(stringResource(R.string.err_phone)) } } else null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -324,7 +328,7 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                             // Half steps: stored in half days, shown as days.
                             QtyStepper(effectiveLeave * 500, 500, { leaveHalves = (it / 500).coerceIn(0, 16); leaveTouched = true })
                             Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.half_days_value, halves(effectiveLeave)))
+                            Text(ctx.daysText(effectiveLeave))
                         }
                         SwitchRow(stringResource(R.string.field_cut_leave), cutLeave) { cutLeave = it }
                         SwitchRow(stringResource(R.string.field_off_work), payOff) { payOff = it }
@@ -356,7 +360,17 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
             }
             Spacer(Modifier.height(8.dp))
         }
+        // AC-4: Save stays off until the required fields are valid; each field says inline what is wrong.
+        if (!valid) {
+            Text(
+                stringResource(R.string.save_needs),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 8.dp),
+            )
+        }
         Button(
+            enabled = valid && !saving,
             onClick = {
                 tried = true
                 if (!valid || saving) return@Button

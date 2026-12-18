@@ -113,3 +113,37 @@ fun parseRupees(text: String): Long? {
     if (digits.isEmpty() || digits.length > 9) return null
     return digits.toLong() * 100
 }
+
+/** Plural count for a quantity in thousandths: exactly one unit is singular, anything else plural. */
+fun pluralCount(milli: Long): Int = if (milli == 1000L) 1 else 5
+
+/**
+ * A quantity with its unit word in the right form: "1 litre", "19 litres", "3 cans".
+ * Half-litre packets are counted in litres (AC-9 steps them by 0.5), so they read
+ * "1.5 litres · 3 packets" and never "1.5 ½ litre packet".
+ */
+fun Context.qtyWithUnit(milli: Long, unit: QtyUnit): String {
+    val res = resources
+    return when (unit) {
+        QtyUnit.LITRE -> res.getQuantityString(R.plurals.unit_n_litre, pluralCount(milli), qty(milli))
+        QtyUnit.HALF_LITRE_PACKET -> {
+            val litres = res.getQuantityString(R.plurals.unit_n_litre, pluralCount(milli), qty(milli))
+            val packets = milli / 500
+            if (milli % 500 != 0L || packets == 0L) litres
+            else getString(R.string.qty_and_packets, litres, res.getQuantityString(R.plurals.unit_n_packet, packets.toInt().coerceAtMost(1_000_000), packets.toString()))
+        }
+        QtyUnit.CAN -> res.getQuantityString(R.plurals.unit_n_can, pluralCount(milli), qty(milli))
+        QtyUnit.PIECE -> res.getQuantityString(R.plurals.unit_n_piece, pluralCount(milli), qty(milli))
+        QtyUnit.KG -> res.getQuantityString(R.plurals.unit_n_kg, pluralCount(milli), qty(milli))
+    }
+}
+
+/** The unit word shown beside a quantity stepper, matching the number: "1 litre", "2 litres". */
+fun QtyUnit.wordRes(): Int = when (this) {
+    QtyUnit.LITRE, QtyUnit.HALF_LITRE_PACKET -> R.plurals.unit_w_litre
+    QtyUnit.CAN -> R.plurals.unit_w_can
+    QtyUnit.PIECE -> R.plurals.unit_w_piece
+    QtyUnit.KG -> R.plurals.unit_w_kg
+}
+
+fun Context.unitWord(milli: Long, unit: QtyUnit): String = resources.getQuantityString(unit.wordRes(), pluralCount(milli))
