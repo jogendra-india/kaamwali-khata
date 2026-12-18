@@ -122,12 +122,14 @@ class ScreenshotTest {
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
         }
-        // The PDF slip for last month, in the screen's language (kept with the screenshots).
+        // The PDF slip's page for last month, drawn at 2x into a PNG (PdfDocument itself needs a real phone).
         runBlocking {
             val b = app.container.repo.current().byId(sunita)!!
             val slip = slipModel(Reminders.withLanguage(app, lang), b, prev, app.container.repo.current().household?.name)
-            runCatching { SlipPdf.write(app, slip, File(dir, "slip_${lang}.pdf")) }
-                .onFailure { File(dir, "slip_${lang}_error.txt").writeText(it.stackTraceToString()) }
+            val page = Bitmap.createBitmap(SlipPdf.PAGE_WIDTH * 2, SlipPdf.PAGE_HEIGHT * 2, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(page).apply { scale(2f, 2f) }
+            SlipPdf.render(app, slip, canvas)
+            File(dir, "pdf_slip_$lang.png").outputStream().use { page.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
         assertTrue("Clipped text in $lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
     }

@@ -30,13 +30,19 @@ object SlipPdf {
     private const val MARIGOLD_SOFT = 0xFFFFE7B3.toInt()
     private const val LINE = 0xFFE3DCCF.toInt()
 
+    const val PAGE_WIDTH = W
+    const val PAGE_HEIGHT = H
+
+    /** Draws the page onto any canvas of PAGE_WIDTH x PAGE_HEIGHT; the PDF and the tests share it. */
+    fun render(ctx: Context, slip: Slip, canvas: Canvas) {
+        draw(canvas, slip, font(ctx, R.font.mukta_regular, Typeface.NORMAL), font(ctx, R.font.mukta_bold, Typeface.BOLD))
+    }
+
     fun write(ctx: Context, slip: Slip, file: File): File {
-        val regular = font(ctx, R.font.mukta_regular, Typeface.NORMAL)
-        val bold = font(ctx, R.font.mukta_bold, Typeface.BOLD)
         val doc = PdfDocument()
         try {
             val page = doc.startPage(PdfDocument.PageInfo.Builder(W, H, 1).create())
-            draw(page.canvas, slip, regular, bold)
+            render(ctx, slip, page.canvas)
             doc.finishPage(page)
             file.parentFile?.mkdirs()
             file.outputStream().use { doc.writeTo(it) }
