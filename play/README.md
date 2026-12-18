@@ -30,7 +30,7 @@ maid salary, kaamwali, bai salary, maid attendance, household staff, cook salary
 
 Feature graphic spec: teal background (#0E7C7B), the app icon on the left, "Kaamwali Khata" in white Mukta Bold, "कामवाली खाता" in marigold (#F4A300), and the line "Haazri aur salary ka hisaab, ek tap mein." Keep important content away from the outer 15%, because Play can crop it. [`make_graphics.py`](graphics/make_graphics.py) redraws both images (Pillow with libraqm, run from the repo root: `python3 play/graphics/make_graphics.py app/src/main/res/font play/graphics`).
 
-The screenshots are 1080 × 2160 and come straight from the app: the `ScreenshotTest` unit test draws Today, Person, Pay, Slip and Month in English and Hindi, light and dark, with sample data. Every GitHub release has them as `kaamwali-khata-screenshots.zip`. Upload the `en_light_*` images to the English listing and the `hi_light_*` images to the Hindi listing.
+The screenshots are 1080 × 2160 and come straight from the app: the `ScreenshotTest` unit test draws Today, Person, Pay, Slip and Month in English and Hindi, light and dark, with sample data. The light-theme ones are in [screenshots/](screenshots), and every GitHub release has all of them as `kaamwali-khata-screenshots.zip`. Upload the five `en_light_*` images to the English listing and the five `hi_light_*` images to the Hindi listing.
 
 ## Store settings
 

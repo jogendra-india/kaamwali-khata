@@ -6,6 +6,7 @@ Kaamwali Khata keeps all data on your phone.
 - **Where:** in the app's private storage on the phone. Nothing is sent to any server. The app has no account, no ads and no analytics.
 - **Sharing:** a salary slip leaves the phone only when you tap Send or Share and pick an app such as WhatsApp.
 - **Backup:** Export writes one file to a place you choose. Anyone with that file can read it, so keep it safe.
+- **Crash report:** if the app crashes, the error, app version and phone model are saved on the phone. It leaves the phone only if you share it from Settings → Crash report.
 - **Lock:** you can turn on a fingerprint or screen-lock check in Settings.
 - **Deleting:** Settings → Delete all data erases everything. Uninstalling the app also erases it.
 

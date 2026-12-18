@@ -42,9 +42,9 @@ Changing from debug to release signing means uninstalling the debug build once, 
 | S3 | Today: one-tap Came / Didn't come / Half day, vendor quantity steppers |
 | S5 | Person: month calendar, running total, advances and bonus |
 | S8 | Pay salary: line-by-line maths, cash or UPI, celebration |
-| S9 | Salary slip: Hindi or English, WhatsApp, share, copy |
+| S9 | Salary slip: Hindi or English, as a WhatsApp message or a PDF, share, copy |
 | S10 | Month: everyone's total, paid and pending |
-| S11 | Settings: language, reminder time, payday, lock, chime |
+| S11 | Settings: language, reminder time, payday, lock, chime, crash report |
 | S12 | Past helpers |
 | S13 | Backup: export and import a JSON file |
 
@@ -61,6 +61,22 @@ Build locally with `./gradlew :payroll:test :app:testDebugUnitTest assembleDebug
 - `payroll` (13 tests): the spec's worked examples E1 to E8, a full month with no taps (AC-6), a random-month check that the pay lines always add up (AC-13), carry-in and overpayment.
 - `RepositoryTest` (10 tests, Robolectric, in-memory Room): absent and undo (AC-7), confirm-all (AC-11), partial payment and overpayment (AC-15), advance recovery, reopening a paid month (AC-16), helper left (AC-17), export then import with a checksum of every table (AC-21), and no delete after settlement.
 - `AppSmokeTest`: opens the real app, adds a helper with three inputs (AC-2) and marks one absence (AC-7).
+- `ScreenshotTest` (AC-28): draws Today, Person, Pay, Slip and Month in English and Hindi, light and dark, at 1080 × 2160, and fails if any text is cut off. It also draws the PDF slip's page. Each release has the images as `kaamwali-khata-screenshots.zip`.
+- `CrashLogTest`: the crash log records, counts, trims and clears.
+
+## PDF slip
+
+On the slip screen, **Send as PDF** makes a one-page A5 slip in the chosen language, drawn with the Mukta font so Hindi shows correctly, and opens WhatsApp with it (or the share sheet when WhatsApp isn't installed). [Sample](play/screenshots/pdf_slip_hi.png).
+
+## Crash reports
+
+Crash reporting needs no account and no keys. When the app crashes, the error, app version and phone model are saved in a small file on the phone (the newest 64 KB). **Settings → Crash report** shows how many crashes were recorded and can share the file, so a user can send it on WhatsApp or email. It never holds helpers' names or money.
+
+Firebase Crashlytics would collect crashes automatically, but it needs a Firebase project, a `google-services.json` file and a change to the privacy answers, because data would leave the phone. It isn't wired in. If you want it later: create a Firebase project, add the Android app `com.kaamwalikhata.app`, download `google-services.json`, and store it as a repo secret for CI to write before the build.
+
+## Play Store
+
+The listing pack is in [`play/`](play/README.md): title and descriptions in English and Hindi, keywords, icon, feature graphic, screenshots, store settings and the Data safety answers. Nothing has been submitted.
 
 ## Choices made while building
 
@@ -76,10 +92,10 @@ Build locally with `./gradlew :payroll:test :app:testDebugUnitTest assembleDebug
 
 ## Not built yet
 
-- Screenshot tests for both languages and themes (AC-28).
-- Macrobenchmark for cold start and scrolling (AC-32), and crash reporting (AC-33).
+- Macrobenchmark for cold start and scrolling (AC-32). It needs a real phone or emulator.
+- The crash-free rate from a closed test (AC-33); the on-phone crash log is the first step.
 - Automated accessibility checks (AC-23, AC-26) and the manual first-user study (AC-5).
-- PDF slip, recap picture share, Play Store listing.
+- Recap picture share.
 - Sync between two phones. This would need a backend (for example Firebase Auth and Firestore) and is planned for phase 2. The MVP needs no backend.
 
 See [PRIVACY.md](PRIVACY.md) for what the app stores.
