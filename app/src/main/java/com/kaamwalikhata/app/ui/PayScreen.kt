@@ -59,6 +59,7 @@ import com.kaamwalikhata.app.R
 import com.kaamwalikhata.app.container
 import com.kaamwalikhata.app.data.PayMode
 import com.kaamwalikhata.app.ui.theme.Khata
+import com.kaamwalikhata.app.ui.theme.inkOn
 import com.kaamwalikhata.payroll.PayType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -116,7 +117,7 @@ fun PayScreen(nav: Nav, personId: String, month: YearMonth) {
             }
             if (alreadyClosed && celebrate == null) {
                 Surface(color = Khata.colors.present.copy(alpha = 0.15f), shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.settled_banner), modifier = Modifier.padding(12.dp), color = Khata.colors.present)
+                    Text(stringResource(R.string.settled_banner), modifier = Modifier.padding(12.dp), color = Khata.colors.presentInk)
                 }
                 return@Column
             }
@@ -136,9 +137,9 @@ fun PayScreen(nav: Nav, personId: String, month: YearMonth) {
             val diff = payable - (paid ?: 0L)
             when {
                 paid == null -> {}
-                payable < 0 && paid == 0L -> Text(stringResource(R.string.owes, rupees(-payable)), color = Khata.colors.absent)
+                payable < 0 && paid == 0L -> Text(stringResource(R.string.owes, rupees(-payable)), color = Khata.colors.absentInk)
                 diff > 0 -> Text(stringResource(R.string.pay_less, rupees(diff)), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                diff < 0 -> Text(stringResource(R.string.pay_more, rupees(-diff)), color = Khata.colors.halfDay)
+                diff < 0 -> Text(stringResource(R.string.pay_more, rupees(-diff)), color = Khata.colors.warnInk)
             }
             Button(
                 enabled = paid != null && !busy,
@@ -202,7 +203,7 @@ fun PayLines(r: com.kaamwalikhata.payroll.MonthResult) {
         stringResource(R.string.line_payable),
         rupees(r.payablePaise),
         strong = true,
-        color = if (r.payablePaise < 0) Khata.colors.absent else MaterialTheme.colorScheme.primary,
+        color = if (r.payablePaise < 0) Khata.colors.absentInk else MaterialTheme.colorScheme.primary,
     )
     if (r.advanceOutstandingAfterPaise > 0) {
         AmountLine(stringResource(R.string.sum_advance_pending), rupees(r.advanceOutstandingAfterPaise))
@@ -272,7 +273,7 @@ private fun Celebration(amount: Long, summary: String, stamp: String, chime: Boo
                 ) {
                     Text(
                         stamp,
-                        color = androidx.compose.ui.graphics.Color.White,
+                        color = inkOn(Khata.colors.present),
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),

@@ -147,6 +147,7 @@ class ScreenshotTest {
 
         val clipped = mutableListOf<String>()
         val unnamed = mutableListOf<String>()
+        val smallTargets = mutableListOf<String>()
         val prefix = if (small) "small_" else ""
         val dir = File(System.getProperty("screenshots.dir") ?: "build/outputs/screenshots").apply { mkdirs() }
         Screen.entries.forEachIndexed { i, s ->
@@ -159,7 +160,7 @@ class ScreenshotTest {
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
             unnamed += unnamedButtons(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
-            if (small) reportSmallTargets(File(dir, "a11y_targets_${lang}_$theme.txt"), s.name, compose.onRoot().fetchSemanticsNode())
+            if (small) smallTargets += reportSmallTargets(File(dir, "a11y_targets_${lang}_$theme.txt"), s.name, compose.onRoot().fetchSemanticsNode())
         }
         // The PDF slip's page for last month, drawn at 2x into a PNG (PdfDocument itself needs a real phone).
         if (!small) runBlocking {
@@ -172,6 +173,7 @@ class ScreenshotTest {
         }
         assertTrue("Clipped text in $prefix$lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
         assertTrue("Buttons with no name for TalkBack in $prefix$lang/$theme:\n" + unnamed.joinToString("\n"), unnamed.isEmpty())
+        assertTrue("Touch targets under 56 dp in $prefix$lang/$theme (AC-23):\n" + smallTargets.joinToString("\n"), smallTargets.isEmpty())
     }
 
     /** A line that ends inside a word: the next line starts with the rest of the same word. */
@@ -203,19 +205,28 @@ class ScreenshotTest {
     }
 
     /** Lists tap targets under 48 dp and under 56 dp (AC-23) in a text file next to the screenshots; reported, not failed. */
-    private fun reportSmallTargets(out: File, screen: String, root: SemanticsNode) {
+    private fun reportSmallTargets(out: File, screen: String, root: SemanticsNode): List<String> {
         val density = compose.activity.resources.displayMetrics.density
+        val small = mutableListOf<String>()
         fun walk(n: SemanticsNode) {
-            if (n.config.contains(SemanticsActions.OnClick)) {
-                val w = n.size.width / density
-                val h = n.size.height / density
+            if (n.config.contains(SemanticsActions.OnClick) && n.config.getOrNull(SemanticsProperties.Disabled) == null) {
+                // The touch area is the whole layout node, which Material widens to the minimum touch size.
+                val w = maxOf(n.size.width, n.layoutInfo.width) / density
+                val h = maxOf(n.size.height, n.layoutInfo.height) / density
                 val name = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
                     ?: n.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString().orEmpty()
-                if (minOf(w, h) < 56f) out.appendText("$screen ${"%.0f".format(w)}x${"%.0f".format(h)}dp ${if (minOf(w, h) < 48f) "UNDER48" else "UNDER56"} ${name.take(30)}\n")
+                if (minOf(w, h) < 56f) {
+                    val line = "$screen ${"%.0f".format(w)}x${"%.0f".format(h)}dp ${if (minOf(w, h) < 48f) "UNDER48" else "UNDER56"} ${name.take(30)}"
+                    out.appendText(line + "\n")
+                    // Calendar days are the one known exception: seven across a 320 dp phone leaves about 40 dp each.
+                    val calendarDay = (screen == "PERSON" || screen == "MILK") && name.firstOrNull()?.isDigit() == true
+                    if (!calendarDay) small += line
+                }
             }
             n.children.forEach(::walk)
         }
         walk(root)
+        return small
     }
 
     /** Draws the activity's window into a bitmap (PixelCopy isn't available under Robolectric). */

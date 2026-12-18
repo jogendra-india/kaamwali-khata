@@ -68,6 +68,7 @@ import com.kaamwalikhata.app.data.QtyUnit
 import com.kaamwalikhata.app.data.toDate
 import com.kaamwalikhata.app.data.toMonth
 import com.kaamwalikhata.app.ui.theme.Khata
+import com.kaamwalikhata.app.ui.theme.inkOn
 import com.kaamwalikhata.payroll.DayInfo
 import com.kaamwalikhata.payroll.MoneyType
 import com.kaamwalikhata.payroll.PayType
@@ -141,7 +142,7 @@ fun PersonScreen(nav: Nav, personId: String, initialMonth: YearMonth?) {
             if (closed) {
                 Surface(color = Khata.colors.present.copy(alpha = 0.15f), shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
-                        Text(stringResource(R.string.settled_banner), color = Khata.colors.present, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.settled_banner), color = Khata.colors.presentInk, style = MaterialTheme.typography.titleMedium)
                         settlement?.let {
                             Text(
                                 stringResource(R.string.paid_on, ctx.shortDate(Instant.ofEpochMilli(it.closedAt).atZone(ZoneId.systemDefault()).toLocalDate())) +
@@ -311,7 +312,7 @@ private fun DayCell(b: PersonBundle, info: DayInfo, k: com.kaamwalikhata.app.ui.
     ) {
         val textColor = when {
             faded -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
-            col != null && !auto -> Color.White
+            col != null && !auto -> inkOn(col)
             else -> MaterialTheme.colorScheme.onSurface
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -351,7 +352,7 @@ private fun Summary(b: PersonBundle, month: YearMonth, today: LocalDate) {
             if (paid != 0L) AmountLine(stringResource(R.string.sum_paid), rupees(paid))
             HorizontalDivider(Modifier.padding(vertical = 4.dp))
             val baaki = s?.carryOutPaise ?: r.payablePaise
-            AmountLine(stringResource(R.string.sum_baaki), rupees(baaki), strong = true, color = if (baaki < 0) Khata.colors.absent else MaterialTheme.colorScheme.primary)
+            AmountLine(stringResource(R.string.sum_baaki), rupees(baaki), strong = true, color = if (baaki < 0) Khata.colors.absentInk else MaterialTheme.colorScheme.primary)
             val pending = s?.advancePendingPaise ?: r.advanceOutstandingAfterPaise
             if (pending > 0) AmountLine(stringResource(R.string.sum_advance_pending), rupees(pending))
             AnimatedVisibility(open) {

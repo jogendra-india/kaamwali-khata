@@ -119,7 +119,7 @@ fun TodayScreen(nav: Nav) {
                                 Text(
                                     "🔥 " + stringResource(R.string.streak, streakDays),
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = Khata.colors.marigold,
+                                    color = Khata.colors.warnInk,
                                 )
                             }
                         }
@@ -172,7 +172,7 @@ fun TodayScreen(nav: Nav) {
                             stringResource(R.string.day_done),
                             modifier = Modifier.padding(16.dp),
                             style = MaterialTheme.typography.titleMedium,
-                            color = Khata.colors.present,
+                            color = Khata.colors.presentInk,
                             textAlign = TextAlign.Center,
                         )
                     }

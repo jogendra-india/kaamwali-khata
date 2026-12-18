@@ -129,7 +129,7 @@ fun MonthScreen(nav: Nav) {
         if (rows.isEmpty()) {
             item { Text(stringResource(R.string.empty_month), modifier = Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         } else if (rows.none { it.status == RowStatus.BAAKI || it.status == RowStatus.OWES }) {
-            item { Text("🎉 " + stringResource(R.string.all_settled), color = Khata.colors.present) }
+            item { Text("🎉 " + stringResource(R.string.all_settled), color = Khata.colors.presentInk) }
         }
         items(helpers, key = { it.b.id }) { row -> PersonRow(row) { nav.person(row.b.id, month) } }
         if (vendors.isNotEmpty()) {
@@ -180,7 +180,7 @@ private fun PersonRow(row: MonthRow, onClick: () -> Unit) {
             Column(horizontalAlignment = Alignment.End) {
                 Text(rupees(row.shownPaise), style = MaterialTheme.typography.titleMedium)
                 Surface(color = color.copy(alpha = 0.18f), shape = RoundedCornerShape(50)) {
-                    Text(label, color = if (row.status == RowStatus.BAAKI || row.status == RowStatus.OWES) MaterialTheme.colorScheme.onSurface else color, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp))
+                    Text(label, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp))
                 }
             }
         }

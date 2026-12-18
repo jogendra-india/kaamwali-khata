@@ -2,6 +2,7 @@ package com.kaamwalikhata.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -12,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -32,23 +34,29 @@ data class KhataColors(
     val offWorked: Color,
     val marigold: Color,
     val teal: Color,
+    /** Status colours dark or light enough to use as text on the app's surfaces (AC-23, 4.5:1). */
+    val presentInk: Color,
+    val absentInk: Color,
+    val warnInk: Color,
 )
 
-private val LightKhata = KhataColors(
-    present = Color(0xFF2E9E5B), absent = Color(0xFFE5533D), halfDay = Color(0xFFF2B233),
-    paidHoliday = Color(0xFF3D7BE0), weeklyOff = Color(0xFF9AA0A6), offWorked = Color(0xFF8E5BD6),
+internal val LightKhata = KhataColors(
+    present = Color(0xFF2E9E5B), absent = Color(0xFFCF3F2B), halfDay = Color(0xFFF2B233),
+    paidHoliday = Color(0xFF2F6FD6), weeklyOff = Color(0xFF9AA0A6), offWorked = Color(0xFF8E5BD6),
     marigold = Color(0xFFF4A300), teal = Color(0xFF0E7C7B),
+    presentInk = Color(0xFF1E7A45), absentInk = Color(0xFFB8392A), warnInk = Color(0xFF8A5A00),
 )
-private val DarkKhata = KhataColors(
+internal val DarkKhata = KhataColors(
     present = Color(0xFF5CC98A), absent = Color(0xFFFF7A66), halfDay = Color(0xFFFFD36B),
     paidHoliday = Color(0xFF7FA8FF), weeklyOff = Color(0xFF6B7378), offWorked = Color(0xFFB794F0),
     marigold = Color(0xFFFFC447), teal = Color(0xFF4FB3B1),
+    presentInk = Color(0xFF5CC98A), absentInk = Color(0xFFFF7A66), warnInk = Color(0xFFFFD36B),
 )
 
 val LocalKhataColors = staticCompositionLocalOf { LightKhata }
 
-private val LightScheme = lightColorScheme(
-    primary = Color(0xFF0E7C7B),
+internal val LightScheme = lightColorScheme(
+    primary = Color(0xFF0C7473),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFCDEDEC),
     onPrimaryContainer = Color(0xFF00302F),
@@ -71,7 +79,7 @@ private val LightScheme = lightColorScheme(
     error = Color(0xFFC6392A),
 )
 
-private val DarkScheme = darkColorScheme(
+internal val DarkScheme = darkColorScheme(
     primary = Color(0xFF4FB3B1),
     onPrimary = Color(0xFF00302F),
     primaryContainer = Color(0xFF0B5F5E),
@@ -107,7 +115,7 @@ private val lineStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHe
 private fun style(size: Int, weight: FontWeight, line: Int = (size * 1.45f).toInt()) =
     TextStyle(fontFamily = Mukta, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, lineHeightStyle = lineStyle)
 
-private val KhataType = Typography(
+internal val KhataType = Typography(
     displayLarge = style(44, FontWeight.Bold),
     displayMedium = style(36, FontWeight.SemiBold),
     displaySmall = style(30, FontWeight.SemiBold),
@@ -119,7 +127,7 @@ private val KhataType = Typography(
     titleSmall = style(16, FontWeight.Medium),
     bodyLarge = style(17, FontWeight.Normal),
     bodyMedium = style(16, FontWeight.Normal),
-    bodySmall = style(14, FontWeight.Normal),
+    bodySmall = style(16, FontWeight.Normal),
     labelLarge = style(16, FontWeight.SemiBold),
     labelMedium = style(14, FontWeight.Medium),
     labelSmall = style(12, FontWeight.Medium),
@@ -141,8 +149,10 @@ fun KhataTheme(content: @Composable () -> kotlin.Unit) {
             colorScheme = if (dark) DarkScheme else LightScheme,
             typography = KhataType,
             shapes = KhataShapes,
-            content = content,
-        )
+        ) {
+            // Every Material button, chip and icon button gets a 56 dp touch area (AC-23).
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 56.dp, content = content)
+        }
     }
 }
 
@@ -150,3 +160,15 @@ object Khata {
     val colors: KhataColors
         @Composable get() = LocalKhataColors.current
 }
+
+private val Ink = Color(0xFF1F2328)
+
+/** WCAG contrast ratio between two colours. */
+fun contrast(a: Color, b: Color): Float {
+    val la = a.luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return maxOf(la, lb) / minOf(la, lb)
+}
+
+/** White or near-black, whichever reads better on a filled status colour. */
+fun inkOn(bg: Color): Color = if (contrast(Color.White, bg) >= contrast(Ink, bg)) Color.White else Ink

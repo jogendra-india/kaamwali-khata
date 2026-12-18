@@ -74,6 +74,7 @@ import com.kaamwalikhata.app.R
 import com.kaamwalikhata.app.data.PersonEntity
 import com.kaamwalikhata.app.data.Role
 import com.kaamwalikhata.app.ui.theme.Khata
+import com.kaamwalikhata.app.ui.theme.inkOn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -220,7 +221,7 @@ fun AttendanceToggle(selected: Mark?, auto: Boolean, onSelect: (Mark) -> Unit, m
             labels.forEach { (mark, label) ->
                 val isSel = mark == selected
                 val textColor = when {
-                    isSel && !(auto && mark == Mark.PRESENT) -> Color.White
+                    isSel && !(auto && mark == Mark.PRESENT) -> inkOn(thumbColor)
                     else -> MaterialTheme.colorScheme.onSurface
                 }
                 Box(

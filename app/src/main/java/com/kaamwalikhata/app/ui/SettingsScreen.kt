@@ -210,7 +210,7 @@ fun SettingsScreen(nav: Nav, onLanguage: (String) -> Unit, onLockTurnedOn: () ->
                                 undo?.show(ctx.getString(R.string.wipe_done))
                             }
                         },
-                    ) { Text(stringResource(R.string.delete), color = Khata.colors.absent) }
+                    ) { Text(stringResource(R.string.delete), color = Khata.colors.absentInk) }
                 },
                 dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } },
             )
@@ -228,7 +228,7 @@ private fun LinkRow(label: String, danger: Boolean = false, onClick: () -> Unit)
             label,
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyLarge,
-            color = if (danger) Khata.colors.absent else MaterialTheme.colorScheme.onSurface,
+            color = if (danger) Khata.colors.absentInk else MaterialTheme.colorScheme.onSurface,
         )
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
     }

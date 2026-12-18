@@ -336,7 +336,7 @@ fun MoneySheet(bundle: PersonBundle, initial: MoneyType, onDismiss: () -> Unit) 
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             )
             if (type == MoneyType.ADVANCE && paise != null && monthPay > 0 && paise > monthPay * 3) {
-                Text(stringResource(R.string.warn_big_advance), color = Khata.colors.marigold, style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.warn_big_advance), color = Khata.colors.warnInk, style = MaterialTheme.typography.bodyMedium)
             }
             DateField(stringResource(R.string.date), date, today, { date = it }, min = bundle.person.startDate.let { LocalDate.ofEpochDay(it.toLong()) })
             if (closed) ReopenBanner(bundle, YearMonth.from(date))
