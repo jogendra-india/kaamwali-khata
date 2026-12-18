@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- notebook -->
+    <path android:fillColor="#FFF8EE"
+        android:pathData="M36,30h34a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-34a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="#0B5F5E" android:pathData="M38,30h3v48h-3z" />
+    <!-- rupee mark -->
+    <path android:fillColor="#F4A300"
+        android:pathData="M47,42h18v3.5h-6.2c0.9,1 1.5,2.2 1.8,3.5h4.4v3.5h-4.4c-0.7,4.2 -4,6.9 -8.7,7.2l9.6,10.3h-5.2l-9.3,-10v-3.4h3.2c3,0 5,-1.5 5.6,-4.1h-8.8v-3.5h8.6c-0.7,-2 -2.6,-3.4 -5.4,-3.4h-3.2z" />
+</vector>
