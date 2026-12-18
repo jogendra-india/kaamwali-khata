@@ -372,9 +372,8 @@ fun AmountLine(
         }
         Text(
             amount,
-            style = if (strong) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium,
+            style = (if (strong) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium).copy(fontFeatureSettings = "tnum"),
             color = color,
-            fontFeatureSettings = "tnum",
         )
     }
 }
@@ -384,9 +383,8 @@ fun BigAmount(paise: Long, modifier: Modifier = Modifier, color: Color = Materia
     Text(
         rupees(paise),
         modifier = modifier,
-        style = MaterialTheme.typography.displayMedium,
+        style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum"),
         color = color,
-        fontFeatureSettings = "tnum",
     )
 }
 
