@@ -1,6 +1,7 @@
 package com.kaamwalikhata.app
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,12 +14,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
@@ -68,13 +67,13 @@ class ScreenshotTest {
     @Test @Config(sdk = [34], qualifiers = "en-w360dp-h720dp-xxhdpi")
     fun englishLight() = shoot("en", "light")
 
-    @Test @Config(sdk = [34], qualifiers = "en-night-w360dp-h720dp-xxhdpi")
+    @Test @Config(sdk = [34], qualifiers = "en-w360dp-h720dp-night-xxhdpi")
     fun englishDark() = shoot("en", "dark")
 
     @Test @Config(sdk = [34], qualifiers = "hi-w360dp-h720dp-xxhdpi")
     fun hindiLight() = shoot("hi", "light")
 
-    @Test @Config(sdk = [34], qualifiers = "hi-night-w360dp-h720dp-xxhdpi")
+    @Test @Config(sdk = [34], qualifiers = "hi-w360dp-h720dp-night-xxhdpi")
     fun hindiDark() = shoot("hi", "dark")
 
     private fun shoot(lang: String, theme: String) {
@@ -114,13 +113,23 @@ class ScreenshotTest {
             screen = s
             compose.mainClock.advanceTimeBy(2_000)
             compose.waitForIdle()
-            val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
+            val bmp = drawWindow()
             File(dir, "${lang}_${theme}_${i + 1}_${s.name.lowercase()}.png").outputStream().use {
                 bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
         }
         assertTrue("Clipped text in $lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
+    }
+
+    /** Draws the activity's window into a bitmap (PixelCopy isn't available under Robolectric). */
+    private fun drawWindow(): Bitmap {
+        var bmp: Bitmap? = null
+        compose.runOnUiThread {
+            val v = compose.activity.window.decorView
+            bmp = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888).also { v.draw(Canvas(it)) }
+        }
+        return bmp!!
     }
 
     /** Text whose layout overflowed its box, so some of it is cut off on screen. */
