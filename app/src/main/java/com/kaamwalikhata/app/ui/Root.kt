@@ -59,21 +59,30 @@ object Routes {
 
 /** Navigation callbacks passed to screens, so screens never hold the controller. */
 class Nav(private val nav: NavHostController) {
-    fun back() { nav.popBackStack() }
-    fun person(id: String, month: YearMonth? = null) = nav.navigate(Routes.person(id, month)) { launchSingleTop = true }
-    fun addPerson() = nav.navigate(Routes.form()) { launchSingleTop = true }
-    fun editPerson(id: String) = nav.navigate(Routes.form(id)) { launchSingleTop = true }
-    fun pay(id: String, month: YearMonth) = nav.navigate(Routes.pay(id, month)) { launchSingleTop = true }
-    fun slip(id: String, month: YearMonth, replacePay: Boolean = false) {
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Navigation must run on the main thread; a save can finish on a database thread. */
+    private fun ui(block: () -> Unit) {
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) block() else main.post(block)
+    }
+
+    fun back() = ui { nav.popBackStack() }
+    fun person(id: String, month: YearMonth? = null) = ui { nav.navigate(Routes.person(id, month)) { launchSingleTop = true } }
+    fun addPerson() = ui { nav.navigate(Routes.form()) { launchSingleTop = true } }
+    fun editPerson(id: String) = ui { nav.navigate(Routes.form(id)) { launchSingleTop = true } }
+    fun pay(id: String, month: YearMonth) = ui { nav.navigate(Routes.pay(id, month)) { launchSingleTop = true } }
+    fun slip(id: String, month: YearMonth, replacePay: Boolean = false) = ui {
         if (replacePay) nav.popBackStack()
         nav.navigate(Routes.slip(id, month)) { launchSingleTop = true }
     }
-    fun past() = nav.navigate(Routes.PAST) { launchSingleTop = true }
-    fun backup() = nav.navigate(Routes.BACKUP) { launchSingleTop = true }
-    fun tab(route: String) = nav.navigate(route) {
-        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-        launchSingleTop = true
-        restoreState = true
+    fun past() = ui { nav.navigate(Routes.PAST) { launchSingleTop = true } }
+    fun backup() = ui { nav.navigate(Routes.BACKUP) { launchSingleTop = true } }
+    fun tab(route: String) = ui {
+        nav.navigate(route) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
     }
 }
 
