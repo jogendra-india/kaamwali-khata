@@ -62,6 +62,17 @@ object Reminders {
     fun scheduleAll(context: Context) {
         val app = context.applicationContext
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+            try {
+                planAll(app)
+            } catch (e: Exception) {
+                // A reminder that can't be planned must never take the app down.
+                android.util.Log.w("Reminders", "Could not plan reminders", e)
+            }
+        }
+    }
+
+    private suspend fun planAll(app: Context) {
+        run {
             val s = app.container.settingsStore.get()
             val wm = WorkManager.getInstance(app)
             val now = LocalDateTime.now()

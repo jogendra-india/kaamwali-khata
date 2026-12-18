@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
@@ -109,7 +108,7 @@ fun PersonScreen(nav: Nav, personId: String, initialMonth: YearMonth?) {
                         Icon(Icons.Filled.Call, stringResource(R.string.call))
                     }
                     IconButton(onClick = { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/91$phone"))) } }) {
-                        Icon(Icons.Filled.Chat, stringResource(R.string.whatsapp))
+                        Icon(Icons.AutoMirrored.Filled.Chat, stringResource(R.string.whatsapp))
                     }
                 }
                 if (!readOnly) {
