@@ -51,7 +51,7 @@ class RepositoryTest {
     fun tearDown() = db.close()
 
     private fun maid(name: String = "Sunita", start: LocalDate = nov.atDay(1)) = PersonForm(
-        name = name, role = Role.MAID, payType = PayType.MONTHLY, amountPaise = 6000_00,
+        name = name, role = Role.MAID, payType = PayType.MONTHLY, amountPaise = 6000_00L,
         unit = null, defaultQtyMilli = null, weeklyOffMask = 0, startDate = start,
         phone = null, photoUri = null, paidLeaveHalfDays = 0,
         cutPayForExtraLeave = true, payForOffDayWork = true, unmarkedCountsPresent = true,
@@ -62,7 +62,7 @@ class RepositoryTest {
     @Test
     fun noTapsMeansFullSalary() = runBlocking {
         val id = repo.addPerson(maid())
-        assertEquals(6000_00, bundle(id).computeForSettlement(nov).payablePaise)
+        assertEquals(6000_00L, bundle(id).computeForSettlement(nov).payablePaise)
     }
 
     @Test
@@ -71,11 +71,11 @@ class RepositoryTest {
         val undo = repo.setDay(id, nov.atDay(10), DayStatus.ABSENT)
         val b = bundle(id)
         assertEquals(DayStatus.ABSENT, b.dayEntry(nov.atDay(10))?.status)
-        assertEquals(5800_00, b.computeForSettlement(nov).payablePaise)
+        assertEquals(5800_00L, b.computeForSettlement(nov).payablePaise)
         undo()
         val after = bundle(id)
         assertNull(after.dayEntry(nov.atDay(10)))
-        assertEquals(6000_00, after.computeForSettlement(nov).payablePaise)
+        assertEquals(6000_00L, after.computeForSettlement(nov).payablePaise)
     }
 
     @Test
@@ -91,46 +91,46 @@ class RepositoryTest {
     @Test
     fun partialPaymentCarriesToNextMonth() = runBlocking {
         val id = repo.addPerson(maid())
-        assertNotNull(repo.closeMonth(id, nov, 5000_00, PayMode.CASH, today))
+        assertNotNull(repo.closeMonth(id, nov, 5000_00L, PayMode.CASH, today))
         val b = bundle(id)
         val s = b.settlementFor(nov)!!
-        assertEquals(1000_00, s.carryOutPaise)
-        assertTrue(b.money.any { it.type == MoneyType.PAYMENT && it.settlementId == s.id && it.amountPaise == 5000_00 })
+        assertEquals(1000_00L, s.carryOutPaise)
+        assertTrue(b.money.any { it.type == MoneyType.PAYMENT && it.settlementId == s.id && it.amountPaise == 5000_00L })
         val next = b.computeForSettlement(dec)
-        assertEquals(1000_00, next.carryInPaise)
-        assertEquals(7000_00, next.payablePaise)
+        assertEquals(1000_00L, next.carryInPaise)
+        assertEquals(7000_00L, next.payablePaise)
     }
 
     @Test
     fun overpaymentReducesNextMonth() = runBlocking {
         val id = repo.addPerson(maid())
-        repo.closeMonth(id, nov, 6500_00, PayMode.UPI, today)
-        assertEquals(5500_00, bundle(id).computeForSettlement(dec).payablePaise)
+        repo.closeMonth(id, nov, 6500_00L, PayMode.UPI, today)
+        assertEquals(5500_00L, bundle(id).computeForSettlement(dec).payablePaise)
     }
 
     @Test
     fun advanceRecoveredOnSettlement() = runBlocking {
         val id = repo.addPerson(maid())
-        repo.addMoney(id, MoneyType.ADVANCE, 2000_00, nov.atDay(3), null, RecoveryMode.FULL)
+        repo.addMoney(id, MoneyType.ADVANCE, 2000_00L, nov.atDay(3), null, RecoveryMode.FULL)
         val r = bundle(id).computeForSettlement(nov)
-        assertEquals(4000_00, r.payablePaise)
+        assertEquals(4000_00L, r.payablePaise)
         repo.closeMonth(id, nov, r.payablePaise, PayMode.CASH, today)
         val b = bundle(id)
-        assertEquals(2000_00, b.recoveries.sumOf { it.amountPaise })
-        assertEquals(6000_00, b.computeForSettlement(dec).payablePaise)
+        assertEquals(2000_00L, b.recoveries.sumOf { it.amountPaise })
+        assertEquals(6000_00L, b.computeForSettlement(dec).payablePaise)
     }
 
     @Test
     fun reopenKeepsEarlierPaymentAsPrior() = runBlocking {
         val id = repo.addPerson(maid())
-        repo.closeMonth(id, nov, 6000_00, PayMode.CASH, today)
+        repo.closeMonth(id, nov, 6000_00L, PayMode.CASH, today)
         assertTrue(bundle(id).isClosed(nov))
         repo.reopenFrom(id, nov)
         assertFalse(bundle(id).isClosed(nov))
         repo.setDay(id, nov.atDay(12), DayStatus.ABSENT)
         val r = bundle(id).computeForSettlement(nov)
-        assertEquals(6000_00, r.priorPaymentsPaise)
-        assertEquals(-200_00, r.payablePaise)
+        assertEquals(6000_00L, r.priorPaymentsPaise)
+        assertEquals(-200_00L, r.payablePaise)
     }
 
     @Test
@@ -138,8 +138,8 @@ class RepositoryTest {
         val id = repo.addPerson(maid())
         repo.setLeft(id, nov.atDay(10))
         val r = bundle(id).computeForSettlement(nov)
-        assertEquals(2000_00, r.payablePaise)
-        repo.closeMonth(id, nov, 2000_00, PayMode.CASH, today)
+        assertEquals(2000_00L, r.payablePaise)
+        repo.closeMonth(id, nov, 2000_00L, PayMode.CASH, today)
         val snap = repo.current()
         assertTrue(snap.past.any { it.id == id })
         assertFalse(snap.active.any { it.id == id })
@@ -150,8 +150,8 @@ class RepositoryTest {
         val id = repo.addPerson(maid())
         repo.addPerson(maid("Rekha"))
         repo.setDay(id, nov.atDay(4), DayStatus.HALF_DAY, note = "Bimaar")
-        repo.addMoney(id, MoneyType.ADVANCE, 1500_00, nov.atDay(6), "Diwali", RecoveryMode.INSTALMENT, 500_00)
-        repo.closeMonth(id, nov, 5000_00, PayMode.UPI, today)
+        repo.addMoney(id, MoneyType.ADVANCE, 1500_00L, nov.atDay(6), "Diwali", RecoveryMode.INSTALMENT, 500_00L)
+        repo.closeMonth(id, nov, 5000_00L, PayMode.UPI, today)
         val before = repo.exportData()
         val json = BackupJson.encode(before, 1L)
 
@@ -168,7 +168,7 @@ class RepositoryTest {
     @Test
     fun deleteIsRefusedOnceSettled() = runBlocking {
         val id = repo.addPerson(maid())
-        repo.closeMonth(id, nov, 6000_00, PayMode.CASH, today)
+        repo.closeMonth(id, nov, 6000_00L, PayMode.CASH, today)
         assertFalse(repo.deletePerson(id))
     }
 }
