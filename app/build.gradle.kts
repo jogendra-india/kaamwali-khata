@@ -104,6 +104,7 @@ dependencies {
 val robolectricRuntime: Configuration by configurations.creating
 dependencies {
     robolectricRuntime("org.robolectric:android-all:14-robolectric-10818077")
+    robolectricRuntime("org.robolectric:android-all:15-robolectric-12650502")
 }
 val robolectricJars = tasks.register<Copy>("robolectricJars") {
     from(robolectricRuntime)
