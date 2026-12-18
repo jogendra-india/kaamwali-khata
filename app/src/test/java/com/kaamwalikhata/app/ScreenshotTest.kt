@@ -158,7 +158,7 @@ class ScreenshotTest {
                 bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
-            unnamed += unnamedButtons(compose.onRoot().fetchSemanticsNode()).map { "${s.name}: $it" }
+            unnamed += unnamedButtons(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
             if (small) reportSmallTargets(File(dir, "a11y_targets_${lang}_$theme.txt"), s.name, compose.onRoot().fetchSemanticsNode())
         }
         // The PDF slip's page for last month, drawn at 2x into a PNG (PdfDocument itself needs a real phone).
@@ -186,16 +186,16 @@ class ScreenshotTest {
         }
     }
 
-    /** Anything you can tap that has neither text nor a content description (AC-26). */
+    /** Anything you can tap with no text or content description on it or inside it, which TalkBack reads (AC-26). */
     private fun unnamedButtons(root: SemanticsNode): List<String> {
         val out = mutableListOf<String>()
+        fun named(n: SemanticsNode): Boolean =
+            n.config.getOrNull(SemanticsProperties.Text)?.any { it.text.isNotBlank() } == true ||
+                n.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.isNotBlank() } == true ||
+                n.config.getOrNull(SemanticsProperties.EditableText) != null ||
+                n.children.any(::named)
         fun walk(n: SemanticsNode) {
-            if (n.config.contains(SemanticsActions.OnClick)) {
-                val named = n.config.getOrNull(SemanticsProperties.Text)?.any { it.text.isNotBlank() } == true ||
-                    n.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.isNotBlank() } == true ||
-                    n.config.getOrNull(SemanticsProperties.EditableText) != null
-                if (!named) out += "tap target at ${n.boundsInRoot} has no name"
-            }
+            if (n.config.contains(SemanticsActions.OnClick) && !named(n)) out += "tap target at ${n.boundsInRoot} has no name"
             n.children.forEach(::walk)
         }
         walk(root)

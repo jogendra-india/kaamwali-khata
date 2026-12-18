@@ -255,7 +255,7 @@ private fun Calendar(b: PersonBundle, days: List<DayInfo>, onTap: (LocalDate) ->
                     for (i in 0 until 7) {
                         val info = week.getOrNull(i)
                         // A vendor's day shows the date and the quantity, so its cell is taller to fit both with large text.
-                        Box(Modifier.weight(1f).aspectRatio(if (b.isVendor) 0.7f else 1f).padding(2.dp), contentAlignment = Alignment.Center) {
+                        Box(Modifier.weight(1f).aspectRatio(if (b.isVendor) 0.6f else 1f).padding(2.dp), contentAlignment = Alignment.Center) {
                             if (info != null) DayCell(b, info, k) { onTap(info.date) }
                         }
                     }
