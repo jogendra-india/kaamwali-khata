@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_today">आज</string>
+    <string name="tab_month">हिसाब</string>
+    <string name="tab_settings">सेटिंग्स</string>
+
+    <string name="present">आया</string>
+    <string name="absent">नहीं आया</string>
+    <string name="half_day">आधा दिन</string>
+    <string name="paid_holiday">छुट्टी दी</string>
+    <string name="all_came">सब आए</string>
+    <string name="advance">एडवांस</string>
+    <string name="pay_now">तनख्वाह दें</string>
+    <string name="balance_due">देना है</string>
+    <string name="carried">पिछला बाकी</string>
+    <string name="settled">हिसाब पूरा</string>
+    <string name="auto">ऑटो</string>
+    <string name="off_day">छुट्टी का दिन</string>
+    <string name="worked_off_day">छुट्टी के दिन काम</string>
+    <string name="none_today">आज नहीं</string>
+
+    <string name="role_maid">बाई</string>
+    <string name="role_cook">खाना बनाने वाले</string>
+    <string name="role_driver">ड्राइवर</string>
+    <string name="role_nanny">आया (बच्चों की)</string>
+    <string name="role_cleaner">सफ़ाई वाले</string>
+    <string name="role_gardener">माली</string>
+    <string name="role_watchman">चौकीदार</string>
+    <string name="role_other_helper">अन्य हेल्पर</string>
+    <string name="role_milk">दूध</string>
+    <string name="role_newspaper">अख़बार</string>
+    <string name="role_water">पानी</string>
+    <string name="role_flowers">फूल</string>
+    <string name="role_other_vendor">अन्य सामान</string>
+
+    <string name="unit_litre">लीटर</string>
+    <string name="unit_half_litre_packet">½ लीटर पैकेट</string>
+    <string name="unit_can">कैन</string>
+    <string name="unit_piece">पीस</string>
+    <string name="unit_kg">किलो</string>
+
+    <string name="lang_title">अपनी भाषा चुनें</string>
+    <string name="lang_en_sample">Keep your helpers’ accounts in one tap</string>
+    <string name="lang_hi_sample">घर के हेल्पर्स का हिसाब, एक टैप में</string>
+    <string name="lang_continue">आगे बढ़ें</string>
+
+    <string name="welcome_title">घर के हेल्पर्स का हिसाब, एक टैप में</string>
+    <string name="welcome_body">हाज़िरी, छुट्टी, एडवांस और तनख्वाह, सब अपने आप जुड़ता है। कोई साइन-अप नहीं, सब कुछ आपके फ़ोन पर ही रहता है।</string>
+    <string name="welcome_cta">पहला हेल्पर जोड़ें</string>
+
+    <string name="greet_morning">सुप्रभात</string>
+    <string name="greet_afternoon">नमस्ते</string>
+    <string name="greet_evening">शुभ संध्या</string>
+    <string name="greet_named">%2$s जी, %1$s</string>
+
+    <string name="today_chip">आज</string>
+    <string name="prev_day">पिछला दिन</string>
+    <string name="next_day">अगला दिन</string>
+    <string name="all_came_button">सब आए ✓</string>
+    <string name="day_done">आज का हिसाब हो गया ✓</string>
+    <string name="off_today">आज छुट्टी (%1$s)</string>
+    <string name="came_today_link">आज आया?</string>
+    <string name="month_so_far">इस महीने अब तक: %1$s</string>
+    <string name="add_fab">जोड़ें</string>
+    <string name="ring_label">%2$d में से %1$d दिन दर्ज</string>
+    <string name="streak">लगातार %1$d दिन</string>
+    <string name="undo">वापस लें</string>
+    <string name="marked_absent">%1$s: नहीं आया</string>
+    <string name="marked_present">%1$s: आया</string>
+    <string name="marked_half">%1$s: आधा दिन</string>
+    <string name="marked_all">सब आए, दर्ज हो गया</string>
+    <string name="saved">सेव हो गया</string>
+    <string name="decrease">कम करें</string>
+    <string name="increase">ज़्यादा करें</string>
+    <string name="nobody_today">इस दिन किसी का काम नहीं है।</string>
+    <string name="reorder">क्रम बदलें</string>
+    <string name="reorder_done">हो गया</string>
+    <string name="move_up">ऊपर करें</string>
+    <string name="move_down">नीचे करें</string>
+    <string name="notif_banner">याद दिलाना चालू करें, ताकि हर शाम एक बार याद दिला सकें।</string>
+    <string name="notif_banner_action">चालू करें</string>
+
+    <string name="coach_1">कोई न आए तो “नहीं आया” दबाएँ। बाकी सब “आया” गिने जाएँगे।</string>
+    <string name="coach_2">पूरा महीना देखने के लिए कार्ड दबाएँ।</string>
+    <string name="coach_3">महीने के अंत में व्यक्ति खोलें और “तनख्वाह दें” दबाएँ।</string>
+    <string name="coach_next">आगे</string>
+    <string name="coach_done">समझ गया</string>
+
+    <string name="notif_reason_title">हर शाम एक याद</string>
+    <string name="notif_reason_body">हर शाम एक याद दिलाएँगे, बस।</string>
+    <string name="notif_reason_ok">ठीक है</string>
+    <string name="notif_reason_later">अभी नहीं</string>
+
+    <string name="add_person">हेल्पर जोड़ें</string>
+    <string name="edit_person">बदलें</string>
+    <string name="field_name">नाम</string>
+    <string name="pick_contact">कॉन्टैक्ट्स से चुनें</string>
+    <string name="field_role">काम</string>
+    <string name="field_pay_type">पैसे कैसे</string>
+    <string name="pay_monthly">महीने की तनख्वाह</string>
+    <string name="pay_daily">रोज़ की मज़दूरी</string>
+    <string name="pay_per_unit">हर यूनिट का</string>
+    <string name="amount_monthly">महीने की तनख्वाह (₹)</string>
+    <string name="amount_daily">एक दिन का (₹)</string>
+    <string name="amount_per_unit">रेट प्रति %1$s (₹)</string>
+    <string name="field_unit">यूनिट</string>
+    <string name="field_default_qty">रोज़ की आम मात्रा</string>
+    <string name="field_weekly_off">हफ़्ते की छुट्टी</string>
+    <string name="field_start">कब से</string>
+    <string name="field_phone">फ़ोन (WhatsApp के लिए)</string>
+    <string name="field_photo">फ़ोटो</string>
+    <string name="add_photo">फ़ोटो जोड़ें</string>
+    <string name="remove_photo">फ़ोटो हटाएँ</string>
+    <string name="more_settings">और सेटिंग्स</string>
+    <string name="field_paid_leave">महीने की पेड छुट्टियाँ</string>
+    <string name="field_cut_leave">ज़्यादा छुट्टी पर पैसे कम करें</string>
+    <string name="field_off_work">छुट्टी के दिन काम के पैसे दें</string>
+    <string name="field_unmarked">बिना निशान वाला दिन</string>
+    <string name="unmarked_present">आया माना जाए</string>
+    <string name="unmarked_not">न गिना जाए</string>
+    <string name="required">ज़रूरी</string>
+    <string name="save">सेव करें</string>
+    <string name="err_name">नाम लिखें (40 अक्षर तक)</string>
+    <string name="err_amount">₹1 से ₹10,00,000 तक की रकम लिखें</string>
+    <string name="err_phone">10 अंकों का मोबाइल नंबर लिखें</string>
+    <string name="err_start">शुरुआत की तारीख ज़्यादा से ज़्यादा 30 दिन आगे हो सकती है</string>
+    <string name="rate_from_title">कब से?</string>
+    <string name="rate_from_month">इस महीने से</string>
+    <string name="rate_from_date">किसी तारीख से</string>
+    <string name="rate_from_note">जो महीने पूरे हो चुके हैं, वे नहीं बदलेंगे।</string>
+    <string name="helper_left">काम छोड़ दिया</string>
+    <string name="helper_left_title">काम का आख़िरी दिन</string>
+    <string name="helper_left_go">आख़िरी हिसाब करें</string>
+    <string name="delete_person">हटाएँ</string>
+    <string name="delete_title">%1$s को हटाएँ?</string>
+    <string name="delete_body">इनके सारे दिन और पैसों की एंट्री हट जाएँगी।</string>
+    <string name="delete_blocked">इनके कुछ महीनों का हिसाब हो चुका है, इसलिए इन्हें सिर्फ़ पुराने हेल्पर्स में भेजा जा सकता है।</string>
+    <string name="archive">पुराने हेल्पर्स में भेजें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="half_days_value">%1$s दिन</string>
+
+    <string name="per_month">%1$s / महीना</string>
+    <string name="per_day">%1$s / दिन</string>
+    <string name="per_unit_line">%1$s / %2$s</string>
+    <string name="off_on">%1$s छुट्टी</string>
+    <string name="call">कॉल</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="prev_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="sum_earned">कमाई</string>
+    <string name="sum_leave">छुट्टी</string>
+    <string name="sum_leave_value">%2$s में से %1$s मुफ़्त, %3$s कटे</string>
+    <string name="sum_advance_rec">एडवांस वापस</string>
+    <string name="sum_bonus_extra">बोनस और एक्स्ट्रा</string>
+    <string name="sum_paid">अब तक दिया</string>
+    <string name="sum_baaki">बाकी</string>
+    <string name="sum_advance_pending">एडवांस अभी बाकी</string>
+    <string name="sum_qty">इस महीने कुल</string>
+    <string name="give_advance">एडवांस दिया</string>
+    <string name="bonus_extra">बोनस / एक्स्ट्रा</string>
+    <string name="send_whatsapp">WhatsApp पर भेजें</string>
+    <string name="activity">इस महीने</string>
+    <string name="no_activity">इस महीने पैसों की कोई एंट्री नहीं।</string>
+    <string name="settled_banner">हिसाब पूरा ✓</string>
+    <string name="reopen_ask">इस महीने का हिसाब दोबारा खोलें?</string>
+    <string name="reopen_body">जो पैसे दिए जा चुके हैं, वे बने रहेंगे और गिने जाएँगे।</string>
+    <string name="reopen_later">इससे %1$s भी दोबारा खुलेगा।</string>
+    <string name="reopen">दोबारा खोलें</string>
+    <string name="past_readonly">पुराने हेल्पर, सिर्फ़ देखने के लिए</string>
+    <string name="not_employed">इस महीने काम पर नहीं</string>
+    <string name="paid_on">%1$s को दिया</string>
+    <string name="left_on">%1$s को काम छोड़ा</string>
+    <string name="legend">रंग</string>
+
+    <string name="money_advance">एडवांस</string>
+    <string name="money_bonus">बोनस</string>
+    <string name="money_extra">एक्स्ट्रा काम</string>
+    <string name="money_payment">भुगतान</string>
+
+    <string name="day_title">%1$s, %2$s</string>
+    <string name="day_off_was">छुट्टी थी</string>
+    <string name="day_worked">काम किया</string>
+    <string name="day_note">नोट</string>
+    <string name="day_extra">एक्स्ट्रा काम (₹)</string>
+    <string name="day_reset">ऑटो पर वापस करें</string>
+    <string name="done">ठीक है</string>
+
+    <string name="amount">रकम (₹)</string>
+    <string name="date">तारीख</string>
+    <string name="note">नोट</string>
+    <string name="chip_diwali">दिवाली</string>
+    <string name="chip_rakhi">राखी</string>
+    <string name="chip_medical">इलाज</string>
+    <string name="chip_school">स्कूल फ़ीस</string>
+    <string name="chip_home">घर का काम</string>
+    <string name="recover_full">अगली तनख्वाह से पूरा काटें</string>
+    <string name="recover_instalment">हर महीने ₹ काटें</string>
+    <string name="instalment">हर महीने (₹)</string>
+    <string name="warn_big_advance">यह तीन महीने की तनख्वाह से ज़्यादा है।</string>
+    <string name="err_advance">₹1 से ₹5,00,000 तक की रकम लिखें</string>
+    <string name="err_instalment">एडवांस तक की रकम लिखें</string>
+
+    <string name="pay_title">%1$s, %2$s</string>
+    <string name="pay_final_title">आख़िरी हिसाब, %1$s</string>
+    <string name="line_salary">तनख्वाह</string>
+    <string name="line_work_pay">काम का पैसा</string>
+    <string name="line_deduction">छुट्टी की कटौती</string>
+    <string name="line_deduction_note">%2$s में से %1$s मुफ़्त इस्तेमाल</string>
+    <string name="line_off_day">छुट्टी के दिन काम</string>
+    <string name="line_extra">एक्स्ट्रा</string>
+    <string name="line_bonus">बोनस</string>
+    <string name="line_carry">पिछला बाकी</string>
+    <string name="line_advance">एडवांस वापस</string>
+    <string name="line_prior">पहले दिया</string>
+    <string name="line_payable">देना है</string>
+    <string name="amount_paid">दी गई रकम (₹)</string>
+    <string name="mode_cash">कैश</string>
+    <string name="mode_upi">UPI</string>
+    <string name="pay_less">%1$s अगले महीने</string>
+    <string name="pay_more">%1$s अगले महीने कम होगा</string>
+    <string name="owes">इन्हें %1$s लौटाने हैं</string>
+    <string name="paid_button">दे दिया ✓</string>
+    <string name="pay_not_yet">इस महीने का हिसाब 25 तारीख से कर सकते हैं।</string>
+    <string name="celebrate_stamp">हिसाब पूरा!</string>
+    <string name="celebrate_summary">%1$s का हिसाब पूरा: %2$s</string>
+    <string name="share_slip">पर्ची भेजें</string>
+    <string name="close">बंद करें</string>
+    <string name="expand_maths">यह कैसे बना?</string>
+    <string name="maths_monthly">%3$s में से %2$s काम के दिनों के लिए %1$s</string>
+    <string name="maths_daily">%2$s के हिसाब से %1$s दिन</string>
+    <string name="maths_unit">%2$s के हिसाब से %1$s</string>
+
+    <string name="slip_title">पर्ची</string>
+    <string name="slip_language">पर्ची की भाषा</string>
+    <string name="copy">कॉपी</string>
+    <string name="share">शेयर</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="slip_month">महीना</string>
+    <string name="slip_days">काम के दिन</string>
+    <string name="slip_leave">छुट्टियाँ</string>
+    <string name="slip_paid">दिया</string>
+    <string name="slip_mode">कैसे</string>
+    <string name="slip_pending_adv">एडवांस अभी बाकी</string>
+    <string name="slip_carry">अगले महीने के लिए</string>
+    <string name="slip_qty">मात्रा</string>
+    <string name="slip_footer">कामवाली खाता से बनाया, मुफ़्त ऐप</string>
+    <string name="slip_not_settled">अभी हिसाब नहीं हुआ</string>
+
+    <string name="month_total">इस महीने कुल: %1$s</string>
+    <string name="month_paid">दिया %1$s</string>
+    <string name="month_pending">बाकी %1$s</string>
+    <string name="status_baaki">बाकी</string>
+    <string name="status_poora">पूरा</string>
+    <string name="status_aage">आगे</string>
+    <string name="vendors_group">दूध, अख़बार, पानी</string>
+    <string name="share_all">सबका हिसाब शेयर करें</string>
+    <string name="full_month_badge">पूरा महीना</string>
+    <string name="empty_month">इस महीने का कोई हिसाब नहीं।</string>
+    <string name="all_settled">इस महीने सबका हिसाब पूरा है।</string>
+
+    <string name="set_language">भाषा</string>
+    <string name="set_your_name">आपका नाम</string>
+    <string name="set_household">पर्ची पर घर का नाम</string>
+    <string name="set_evening">शाम की याद</string>
+    <string name="set_payday">तनख्वाह के दिन की याद</string>
+    <string name="set_payday_day">महीने की तारीख</string>
+    <string name="set_time">समय</string>
+    <string name="set_lock">ऐप लॉक</string>
+    <string name="set_lock_sub">फ़िंगरप्रिंट या स्क्रीन लॉक माँगें</string>
+    <string name="set_chime">हिसाब पूरा होने पर हल्की आवाज़</string>
+    <string name="set_past">पुराने हेल्पर्स</string>
+    <string name="set_backup">बैकअप और रिस्टोर</string>
+    <string name="set_help">मदद</string>
+    <string name="set_privacy">प्राइवेसी</string>
+    <string name="set_version">वर्ज़न %1$s</string>
+    <string name="set_wipe">सारा डेटा मिटाएँ</string>
+    <string name="optional">ज़रूरी नहीं</string>
+    <string name="privacy_body">आप जो भी लिखते हैं, वह इसी फ़ोन पर रहता है। कोई साइन-इन नहीं, कोई सर्वर नहीं, कोई एनालिटिक्स नहीं। Android ऐप का डेटा आपके अपने Google खाते में बैकअप कर सकता है। सब कुछ मिटाने के लिए ऐप अनइंस्टॉल करें या “सारा डेटा मिटाएँ” इस्तेमाल करें।</string>
+    <string name="help_body">सिर्फ़ जो नहीं आया उसे दर्ज करें, बाकी सब “आया” गिने जाते हैं। महीने के अंत में व्यक्ति खोलें और “तनख्वाह दें” दबाएँ। पेड छुट्टी, नोट या एक्स्ट्रा काम के लिए कार्ड को दबाकर रखें।</string>
+
+    <string name="past_title">पुराने हेल्पर्स</string>
+    <string name="past_empty">कोई पुराने हेल्पर नहीं।</string>
+    <string name="restore">वापस लाएँ</string>
+    <string name="baaki_chip">%1$s बाकी</string>
+
+    <string name="backup_title">बैकअप और रिस्टोर</string>
+    <string name="backup_last">आख़िरी एक्सपोर्ट: %1$s</string>
+    <string name="backup_never">अभी तक एक्सपोर्ट नहीं किया</string>
+    <string name="backup_android">फ़ोन की सेटिंग्स में बैकअप चालू हो तो Android आपके Google खाते में भी बैकअप करता है।</string>
+    <string name="export">एक्सपोर्ट</string>
+    <string name="import_">इम्पोर्ट</string>
+    <string name="export_done">बैकअप सेव हो गया</string>
+    <string name="import_title">सारा डेटा बदल दें?</string>
+    <string name="import_body">इस फ़ाइल में %1$s हैं, %2$s से %3$s तक। इस फ़ोन का सारा डेटा बदल जाएगा।</string>
+    <string name="import_replace">बदल दें</string>
+    <string name="import_done">डेटा वापस आ गया</string>
+    <string name="import_bad">यह कामवाली खाता की बैकअप फ़ाइल नहीं है।</string>
+    <string name="wipe_title">सारा डेटा मिटाएँ?</string>
+    <string name="wipe_body">इस फ़ोन से हर हेल्पर, दिन और भुगतान मिटाने के लिए MITAO लिखें।</string>
+    <string name="wipe_done">सारा डेटा मिट गया</string>
+
+    <string name="lock_title">कामवाली खाता लॉक है</string>
+    <string name="lock_unlock">खोलें</string>
+    <string name="lock_prompt">हिसाब देखने के लिए खोलें</string>
+
+    <string name="recap_title">आपका महीना</string>
+    <string name="recap_paid">%2$s में %1$s दिए</string>
+    <string name="recap_people">%1$s को</string>
+    <string name="recap_attendance">हाज़िरी</string>
+    <string name="recap_came">%1$s %2$s दिन आए</string>
+    <string name="recap_milk">%1$s दूध</string>
+    <string name="recap_milk_change">पिछले महीने से %1$s</string>
+    <string name="recap_next">आगे</string>
+    <string name="recap_close">बंद करें</string>
+
+    <string name="ch_daily">रोज़ाना याद</string>
+    <string name="ch_payday">तनख्वाह का दिन</string>
+    <string name="n_evening_title">आज सब आए?</string>
+    <string name="n_evening_names">%1$s</string>
+    <string name="n_all_came">हाँ, सब आए</string>
+    <string name="n_change">बदलाव करें</string>
+    <string name="n_done">आज का हिसाब हो गया ✓</string>
+    <string name="n_payday_title">तनख्वाह का दिन</string>
+    <string name="n_see">हिसाब देखें</string>
+    <string name="n_backup">अपना हिसाब बैकअप करें</string>
+    <string name="n_backup_action">बैकअप</string>
+    <string name="and_word">और</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s दिन</item>
+        <item quantity="other">%1$s दिन</item>
+    </plurals>
+    <plurals name="people">
+        <item quantity="one">%1$d व्यक्ति</item>
+        <item quantity="other">%1$d लोग</item>
+    </plurals>
+    <plurals name="n_payday_body">
+        <item quantity="one">%1$d व्यक्ति को %2$s देना है</item>
+        <item quantity="other">%1$d लोगों को %2$s देना है</item>
+    </plurals>
+
+    <string-array name="weekdays_short">
+        <item>सोम</item><item>मंगल</item><item>बुध</item><item>गुरु</item><item>शुक्र</item><item>शनि</item><item>रवि</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>सोमवार</item><item>मंगलवार</item><item>बुधवार</item><item>गुरुवार</item><item>शुक्रवार</item><item>शनिवार</item><item>रविवार</item>
+    </string-array>
+    <string-array name="months_short">
+        <item>जनवरी</item><item>फ़रवरी</item><item>मार्च</item><item>अप्रैल</item><item>मई</item><item>जून</item>
+        <item>जुलाई</item><item>अगस्त</item><item>सितंबर</item><item>अक्टूबर</item><item>नवंबर</item><item>दिसंबर</item>
+    </string-array>
+    <string-array name="months_long">
+        <item>जनवरी</item><item>फ़रवरी</item><item>मार्च</item><item>अप्रैल</item><item>मई</item><item>जून</item>
+        <item>जुलाई</item><item>अगस्त</item><item>सितंबर</item><item>अक्टूबर</item><item>नवंबर</item><item>दिसंबर</item>
+    </string-array>
+</resources>

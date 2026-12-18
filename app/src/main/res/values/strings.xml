@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Kaamwali Khata</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">Today</string>
+    <string name="tab_month">Accounts</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Glossary (spec 2.11) -->
+    <string name="present">Came</string>
+    <string name="absent">Didn’t come</string>
+    <string name="half_day">Half day</string>
+    <string name="paid_holiday">Paid holiday</string>
+    <string name="all_came">Everyone came</string>
+    <string name="advance">Advance</string>
+    <string name="pay_now">Pay salary</string>
+    <string name="balance_due">To pay</string>
+    <string name="carried">Previous balance</string>
+    <string name="settled">Settled</string>
+    <string name="auto">auto</string>
+    <string name="off_day">Day off</string>
+    <string name="worked_off_day">Worked on day off</string>
+    <string name="none_today">None today</string>
+
+    <!-- Roles -->
+    <string name="role_maid">Maid</string>
+    <string name="role_cook">Cook</string>
+    <string name="role_driver">Driver</string>
+    <string name="role_nanny">Nanny</string>
+    <string name="role_cleaner">Cleaner</string>
+    <string name="role_gardener">Gardener</string>
+    <string name="role_watchman">Watchman</string>
+    <string name="role_other_helper">Other helper</string>
+    <string name="role_milk">Milk</string>
+    <string name="role_newspaper">Newspaper</string>
+    <string name="role_water">Water</string>
+    <string name="role_flowers">Flowers</string>
+    <string name="role_other_vendor">Other vendor</string>
+
+    <!-- Units -->
+    <string name="unit_litre">litre</string>
+    <string name="unit_half_litre_packet">½ litre packet</string>
+    <string name="unit_can">can</string>
+    <string name="unit_piece">piece</string>
+    <string name="unit_kg">kg</string>
+
+    <!-- S1 -->
+    <string name="lang_title">Choose your language</string>
+    <string name="lang_en_sample">Keep your helpers’ accounts in one tap</string>
+    <string name="lang_hi_sample">घर के हेल्पर्स का हिसाब, एक टैप में</string>
+    <string name="lang_continue">Continue</string>
+
+    <!-- S2 -->
+    <string name="welcome_title">Your helpers’ accounts, in one tap</string>
+    <string name="welcome_body">Attendance, leave, advance and salary, all worked out for you. No sign-up, everything stays on your phone.</string>
+    <string name="welcome_cta">Add first helper</string>
+
+    <!-- Greetings -->
+    <string name="greet_morning">Good morning</string>
+    <string name="greet_afternoon">Good afternoon</string>
+    <string name="greet_evening">Good evening</string>
+    <string name="greet_named">%1$s, %2$s</string>
+
+    <!-- S3 -->
+    <string name="today_chip">Today</string>
+    <string name="prev_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="all_came_button">Everyone came ✓</string>
+    <string name="day_done">Today’s accounts are done ✓</string>
+    <string name="off_today">Off today (%1$s)</string>
+    <string name="came_today_link">Came today?</string>
+    <string name="month_so_far">This month so far: %1$s</string>
+    <string name="add_fab">Add</string>
+    <string name="ring_label">%1$d of %2$d days recorded</string>
+    <string name="streak">%1$d days in a row</string>
+    <string name="undo">Undo</string>
+    <string name="marked_absent">%1$s marked as didn’t come</string>
+    <string name="marked_present">%1$s marked as came</string>
+    <string name="marked_half">%1$s marked as half day</string>
+    <string name="marked_all">Everyone marked as came</string>
+    <string name="saved">Saved</string>
+    <string name="decrease">Less</string>
+    <string name="increase">More</string>
+    <string name="nobody_today">Nobody is due on this day.</string>
+    <string name="reorder">Change order</string>
+    <string name="reorder_done">Done</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="notif_banner">Turn on reminders so we can nudge you once each evening.</string>
+    <string name="notif_banner_action">Turn on</string>
+
+    <!-- Coach marks -->
+    <string name="coach_1">Tap “Didn’t come” when someone is absent. Everyone else counts as came.</string>
+    <string name="coach_2">Tap a card to see the whole month.</string>
+    <string name="coach_3">At month end, open the person and tap “Pay salary”.</string>
+    <string name="coach_next">Next</string>
+    <string name="coach_done">Got it</string>
+
+    <!-- Notification permission reason -->
+    <string name="notif_reason_title">One reminder each evening</string>
+    <string name="notif_reason_body">We’ll remind you once each evening, that’s all.</string>
+    <string name="notif_reason_ok">Allow</string>
+    <string name="notif_reason_later">Not now</string>
+
+    <!-- S4 -->
+    <string name="add_person">Add helper</string>
+    <string name="edit_person">Edit</string>
+    <string name="field_name">Name</string>
+    <string name="pick_contact">Pick from contacts</string>
+    <string name="field_role">Role</string>
+    <string name="field_pay_type">Pay type</string>
+    <string name="pay_monthly">Monthly salary</string>
+    <string name="pay_daily">Daily wage</string>
+    <string name="pay_per_unit">Per unit</string>
+    <string name="amount_monthly">Monthly salary (₹)</string>
+    <string name="amount_daily">Pay for one day (₹)</string>
+    <string name="amount_per_unit">Rate per %1$s (₹)</string>
+    <string name="field_unit">Unit</string>
+    <string name="field_default_qty">Usual quantity each day</string>
+    <string name="field_weekly_off">Weekly off</string>
+    <string name="field_start">Start date</string>
+    <string name="field_phone">Phone (for WhatsApp)</string>
+    <string name="field_photo">Photo</string>
+    <string name="add_photo">Add photo</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="more_settings">More settings</string>
+    <string name="field_paid_leave">Paid leave per month</string>
+    <string name="field_cut_leave">Reduce pay for extra leave</string>
+    <string name="field_off_work">Pay for working on day off</string>
+    <string name="field_unmarked">Unmarked day counts as</string>
+    <string name="unmarked_present">Came</string>
+    <string name="unmarked_not">Not counted</string>
+    <string name="required">Required</string>
+    <string name="save">Save</string>
+    <string name="err_name">Enter a name (up to 40 letters)</string>
+    <string name="err_amount">Enter an amount from ₹1 to ₹10,00,000</string>
+    <string name="err_phone">Enter a 10-digit mobile number</string>
+    <string name="err_start">Start date can be at most 30 days ahead</string>
+    <string name="rate_from_title">From when?</string>
+    <string name="rate_from_month">From this month</string>
+    <string name="rate_from_date">From a date</string>
+    <string name="rate_from_note">Months already settled will not change.</string>
+    <string name="helper_left">Helper left</string>
+    <string name="helper_left_title">Last working day</string>
+    <string name="helper_left_go">Settle final account</string>
+    <string name="delete_person">Delete</string>
+    <string name="delete_title">Delete %1$s?</string>
+    <string name="delete_body">All days and money entries for this person will be removed.</string>
+    <string name="delete_blocked">This person has settled months, so they can only be moved to past helpers.</string>
+    <string name="archive">Move to past helpers</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="half_days_value">%1$s days</string>
+
+    <!-- S5 -->
+    <string name="per_month">%1$s / month</string>
+    <string name="per_day">%1$s / day</string>
+    <string name="per_unit_line">%1$s / %2$s</string>
+    <string name="off_on">%1$s off</string>
+    <string name="call">Call</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="prev_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="sum_earned">Earned</string>
+    <string name="sum_leave">Leave</string>
+    <string name="sum_leave_value">%1$s of %2$s free, %3$s reduced</string>
+    <string name="sum_advance_rec">Advance taken back</string>
+    <string name="sum_bonus_extra">Bonus and extra</string>
+    <string name="sum_paid">Paid so far</string>
+    <string name="sum_baaki">Balance</string>
+    <string name="sum_advance_pending">Advance still pending</string>
+    <string name="sum_qty">Total this month</string>
+    <string name="give_advance">Advance given</string>
+    <string name="bonus_extra">Bonus / Extra</string>
+    <string name="send_whatsapp">Send on WhatsApp</string>
+    <string name="activity">This month</string>
+    <string name="no_activity">No money entries this month.</string>
+    <string name="settled_banner">Settled ✓</string>
+    <string name="reopen_ask">Reopen this month’s account?</string>
+    <string name="reopen_body">The payment already made is kept and counted.</string>
+    <string name="reopen_later">This also reopens %1$s.</string>
+    <string name="reopen">Reopen</string>
+    <string name="past_readonly">Past helper, view only</string>
+    <string name="not_employed">Not working this month</string>
+    <string name="paid_on">Paid on %1$s</string>
+    <string name="left_on">Left on %1$s</string>
+    <string name="legend">Colours</string>
+
+    <!-- Money types -->
+    <string name="money_advance">Advance</string>
+    <string name="money_bonus">Bonus</string>
+    <string name="money_extra">Extra work</string>
+    <string name="money_payment">Payment</string>
+
+    <!-- S6 -->
+    <string name="day_title">%1$s, %2$s</string>
+    <string name="day_off_was">Was off</string>
+    <string name="day_worked">Worked</string>
+    <string name="day_note">Note</string>
+    <string name="day_extra">Extra work (₹)</string>
+    <string name="day_reset">Reset to auto</string>
+    <string name="done">Done</string>
+
+    <!-- S7 -->
+    <string name="amount">Amount (₹)</string>
+    <string name="date">Date</string>
+    <string name="note">Note</string>
+    <string name="chip_diwali">Diwali</string>
+    <string name="chip_rakhi">Rakhi</string>
+    <string name="chip_medical">Medical</string>
+    <string name="chip_school">School fees</string>
+    <string name="chip_home">Home work</string>
+    <string name="recover_full">Take back fully from next salary</string>
+    <string name="recover_instalment">Take back ₹ each month</string>
+    <string name="instalment">Each month (₹)</string>
+    <string name="warn_big_advance">This is more than three months of pay.</string>
+    <string name="err_advance">Enter an amount from ₹1 to ₹5,00,000</string>
+    <string name="err_instalment">Enter an amount up to the advance</string>
+
+    <!-- S8 -->
+    <string name="pay_title">%1$s, %2$s</string>
+    <string name="pay_final_title">Final account, %1$s</string>
+    <string name="line_salary">Salary</string>
+    <string name="line_work_pay">Pay for work</string>
+    <string name="line_deduction">Extra leave deduction</string>
+    <string name="line_deduction_note">%1$s of %2$s free used</string>
+    <string name="line_off_day">Work on day off</string>
+    <string name="line_extra">Extra</string>
+    <string name="line_bonus">Bonus</string>
+    <string name="line_carry">Previous balance</string>
+    <string name="line_advance">Advance taken back</string>
+    <string name="line_prior">Already paid</string>
+    <string name="line_payable">To pay</string>
+    <string name="amount_paid">Amount paid (₹)</string>
+    <string name="mode_cash">Cash</string>
+    <string name="mode_upi">UPI</string>
+    <string name="pay_less">%1$s next month</string>
+    <string name="pay_more">%1$s will count against next month</string>
+    <string name="owes">They owe %1$s</string>
+    <string name="paid_button">Paid ✓</string>
+    <string name="pay_not_yet">You can settle this month from the 25th.</string>
+    <string name="celebrate_stamp">Settled!</string>
+    <string name="celebrate_summary">%1$s account settled: %2$s</string>
+    <string name="share_slip">Share slip</string>
+    <string name="close">Close</string>
+    <string name="expand_maths">How was this worked out?</string>
+    <string name="maths_monthly">%1$s for %2$s employed days of %3$s</string>
+    <string name="maths_daily">%1$s days at %2$s</string>
+    <string name="maths_unit">%1$s at %2$s</string>
+
+    <!-- S9 slip (app language strings for the preview chrome) -->
+    <string name="slip_title">Slip</string>
+    <string name="slip_language">Slip language</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="copied">Copied</string>
+    <string name="slip_month">Month</string>
+    <string name="slip_days">Days worked</string>
+    <string name="slip_leave">Leave taken</string>
+    <string name="slip_paid">Paid</string>
+    <string name="slip_mode">Mode</string>
+    <string name="slip_pending_adv">Advance still pending</string>
+    <string name="slip_carry">Carried to next month</string>
+    <string name="slip_qty">Quantity</string>
+    <string name="slip_footer">Made with Kaamwali Khata, a free app</string>
+    <string name="slip_not_settled">Not settled yet</string>
+
+    <!-- S10 -->
+    <string name="month_total">This month in all: %1$s</string>
+    <string name="month_paid">Paid %1$s</string>
+    <string name="month_pending">Pending %1$s</string>
+    <string name="status_baaki">Due</string>
+    <string name="status_poora">Settled</string>
+    <string name="status_aage">Carried</string>
+    <string name="vendors_group">Milk, newspaper, water</string>
+    <string name="share_all">Share everyone’s account</string>
+    <string name="full_month_badge">Full month</string>
+    <string name="empty_month">No accounts for this month.</string>
+    <string name="all_settled">Everyone is settled for this month.</string>
+
+    <!-- S11 -->
+    <string name="set_language">Language</string>
+    <string name="set_your_name">Your name</string>
+    <string name="set_household">Household name on slips</string>
+    <string name="set_evening">Evening reminder</string>
+    <string name="set_payday">Pay-day reminder</string>
+    <string name="set_payday_day">Day of the month</string>
+    <string name="set_time">Time</string>
+    <string name="set_lock">App lock</string>
+    <string name="set_lock_sub">Ask for fingerprint or screen lock</string>
+    <string name="set_chime">Soft sound on settlement</string>
+    <string name="set_past">Past helpers</string>
+    <string name="set_backup">Backup and restore</string>
+    <string name="set_help">Help</string>
+    <string name="set_privacy">Privacy</string>
+    <string name="set_version">Version %1$s</string>
+    <string name="set_wipe">Delete all data</string>
+    <string name="optional">Optional</string>
+    <string name="privacy_body">Everything you enter stays on this phone. There is no sign-in, no server and no analytics. Android may back up the app’s data to your own Google account. To delete everything, uninstall the app or use “Delete all data”.</string>
+    <string name="help_body">Mark only who didn’t come; everyone else counts as came. At month end, open the person and tap “Pay salary”. Long-press a card for paid holiday, notes or extra work.</string>
+
+    <!-- S12 -->
+    <string name="past_title">Past helpers</string>
+    <string name="past_empty">No past helpers.</string>
+    <string name="restore">Bring back</string>
+    <string name="baaki_chip">%1$s due</string>
+
+    <!-- S13 -->
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_last">Last export: %1$s</string>
+    <string name="backup_never">Never exported</string>
+    <string name="backup_android">Android also backs up to your Google account when backup is on in phone settings.</string>
+    <string name="export">Export</string>
+    <string name="import_">Import</string>
+    <string name="export_done">Backup saved</string>
+    <string name="import_title">Replace all data?</string>
+    <string name="import_body">This file has %1$s, from %2$s to %3$s. All data on this phone will be replaced.</string>
+    <string name="import_replace">Replace</string>
+    <string name="import_done">Data restored</string>
+    <string name="import_bad">This is not a Kaamwali Khata backup file.</string>
+    <string name="wipe_title">Delete all data?</string>
+    <string name="wipe_body">Type MITAO to delete every helper, day and payment from this phone.</string>
+    <string name="wipe_word" translatable="false">MITAO</string>
+    <string name="wipe_done">All data deleted</string>
+
+    <!-- S14 -->
+    <string name="lock_title">Kaamwali Khata is locked</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_prompt">Unlock to see your accounts</string>
+
+    <!-- Recap -->
+    <string name="recap_title">Your month</string>
+    <string name="recap_paid">%1$s paid in %2$s</string>
+    <string name="recap_people">to %1$s</string>
+    <string name="recap_attendance">Attendance</string>
+    <string name="recap_came">%1$s came %2$s days</string>
+    <string name="recap_milk">%1$s of milk</string>
+    <string name="recap_milk_change">%1$s compared with last month</string>
+    <string name="recap_next">Next</string>
+    <string name="recap_close">Close</string>
+
+    <!-- Notifications -->
+    <string name="ch_daily">Daily reminder</string>
+    <string name="ch_payday">Pay day</string>
+    <string name="n_evening_title">Did everyone come today?</string>
+    <string name="n_evening_names">%1$s</string>
+    <string name="n_all_came">Yes, everyone came</string>
+    <string name="n_change">Make changes</string>
+    <string name="n_done">Today’s accounts are done ✓</string>
+    <string name="n_payday_title">Salary day</string>
+    <string name="n_see">See accounts</string>
+    <string name="n_backup">Back up your accounts</string>
+    <string name="n_backup_action">Backup</string>
+    <string name="and_word">and</string>
+
+    <plurals name="days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <plurals name="people">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <plurals name="n_payday_body">
+        <item quantity="one">%1$d person to pay %2$s</item>
+        <item quantity="other">%1$d people to pay %2$s</item>
+    </plurals>
+
+    <string-array name="weekdays_short">
+        <item>Mon</item><item>Tue</item><item>Wed</item><item>Thu</item><item>Fri</item><item>Sat</item><item>Sun</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>
+    </string-array>
+    <string-array name="months_short">
+        <item>Jan</item><item>Feb</item><item>Mar</item><item>Apr</item><item>May</item><item>Jun</item>
+        <item>Jul</item><item>Aug</item><item>Sep</item><item>Oct</item><item>Nov</item><item>Dec</item>
+    </string-array>
+    <string-array name="months_long">
+        <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
+        <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+</resources>

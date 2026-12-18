@@ -146,6 +146,11 @@ class Repository(private val db: KhataDb) {
         dao.upsertPerson(p.copy(endDate = lastDay?.toDay(), archived = false, updatedAt = now()))
     }
 
+    suspend fun archive(id: String) {
+        val p = dao.person(id) ?: return
+        dao.upsertPerson(p.copy(archived = true, updatedAt = now()))
+    }
+
     suspend fun restorePerson(id: String) {
         val p = dao.person(id) ?: return
         dao.upsertPerson(p.copy(endDate = null, archived = false, updatedAt = now()))

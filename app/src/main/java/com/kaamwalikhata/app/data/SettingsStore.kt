@@ -18,6 +18,8 @@ private val Context.store: DataStore<Preferences> by preferencesDataStore(name =
 /** Settings live in DataStore, not Room (spec 2.7). */
 data class Settings(
     val languageChosen: Boolean = false,
+    /** "en" or "hi"; mirrors the per-app locale so background work can localise text. */
+    val lang: String = "",
     val userName: String = "",
     val eveningOn: Boolean = true,
     /** Minutes after midnight, default 8:00 PM. */
@@ -36,6 +38,7 @@ data class Settings(
 class SettingsStore(private val context: Context) {
     private object K {
         val languageChosen = booleanPreferencesKey("language_chosen")
+        val lang = stringPreferencesKey("lang")
         val userName = stringPreferencesKey("user_name")
         val eveningOn = booleanPreferencesKey("evening_on")
         val eveningMinutes = intPreferencesKey("evening_minutes")
@@ -53,6 +56,7 @@ class SettingsStore(private val context: Context) {
     val flow: Flow<Settings> = context.store.data.map { p ->
         Settings(
             languageChosen = p[K.languageChosen] ?: false,
+            lang = p[K.lang] ?: "",
             userName = p[K.userName] ?: "",
             eveningOn = p[K.eveningOn] ?: true,
             eveningMinutes = p[K.eveningMinutes] ?: (20 * 60),
@@ -70,7 +74,7 @@ class SettingsStore(private val context: Context) {
 
     suspend fun get(): Settings = flow.first()
 
-    suspend fun setLanguageChosen() = context.store.edit { it[K.languageChosen] = true }
+    suspend fun setLanguage(lang: String) = context.store.edit { it[K.languageChosen] = true; it[K.lang] = lang }
     suspend fun setUserName(v: String) = context.store.edit { it[K.userName] = v.trim() }
     suspend fun setEvening(on: Boolean, minutes: Int) = context.store.edit { it[K.eveningOn] = on; it[K.eveningMinutes] = minutes }
     suspend fun setPayday(on: Boolean, day: Int) = context.store.edit { it[K.paydayOn] = on; it[K.paydayDay] = day.coerceIn(1, 28) }
