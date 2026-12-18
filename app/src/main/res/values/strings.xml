@@ -381,4 +381,18 @@
         <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
         <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
     </string-array>
+
+    <!-- PDF slip -->
+    <string name="pdf_title">Salary slip</string>
+    <string name="send_pdf">Send as PDF</string>
+
+    <!-- Crash log -->
+    <string name="set_crash">Crash report</string>
+    <string name="crash_none">No crashes recorded on this phone.</string>
+    <plurals name="crash_count">
+        <item quantity="one">The app crashed %1$d time on this phone.</item>
+        <item quantity="other">The app crashed %1$d times on this phone.</item>
+    </plurals>
+    <string name="crash_body">Share the report with the developer so it can be fixed. It has the error and phone model only, no names or money.</string>
+    <string name="crash_clear">Clear</string>
 </resources>

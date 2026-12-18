@@ -354,4 +354,18 @@
         <item>जनवरी</item><item>फ़रवरी</item><item>मार्च</item><item>अप्रैल</item><item>मई</item><item>जून</item>
         <item>जुलाई</item><item>अगस्त</item><item>सितंबर</item><item>अक्टूबर</item><item>नवंबर</item><item>दिसंबर</item>
     </string-array>
+
+    <!-- PDF slip -->
+    <string name="pdf_title">वेतन पर्ची</string>
+    <string name="send_pdf">PDF भेजें</string>
+
+    <!-- Crash log -->
+    <string name="set_crash">क्रैश रिपोर्ट</string>
+    <string name="crash_none">इस फ़ोन पर कोई क्रैश दर्ज नहीं है।</string>
+    <plurals name="crash_count">
+        <item quantity="one">इस फ़ोन पर ऐप %1$d बार बंद हुआ।</item>
+        <item quantity="other">इस फ़ोन पर ऐप %1$d बार बंद हुआ।</item>
+    </plurals>
+    <string name="crash_body">ठीक करवाने के लिए रिपोर्ट डेवलपर को भेजें। इसमें सिर्फ़ गड़बड़ी और फ़ोन का मॉडल है, कोई नाम या पैसे नहीं।</string>
+    <string name="crash_clear">मिटाएँ</string>
 </resources>

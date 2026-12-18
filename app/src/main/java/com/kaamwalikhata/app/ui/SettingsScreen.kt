@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kaamwalikhata.app.BuildConfig
 import com.kaamwalikhata.app.R
+import com.kaamwalikhata.app.crash.CrashLog
 import com.kaamwalikhata.app.container
 import com.kaamwalikhata.app.data.BackupData
 import com.kaamwalikhata.app.data.BackupJson
@@ -148,6 +149,7 @@ fun SettingsScreen(nav: Nav, onLanguage: (String) -> Unit, onLockTurnedOn: () ->
         LinkRow(stringResource(R.string.set_backup), onClick = nav::backup)
         LinkRow(stringResource(R.string.set_help)) { dialog = "help" }
         LinkRow(stringResource(R.string.set_privacy)) { dialog = "privacy" }
+        LinkRow(stringResource(R.string.set_crash)) { dialog = "crash" }
         LinkRow(stringResource(R.string.set_wipe), danger = true) { dialog = "wipe" }
         Text(
             stringResource(R.string.set_version, BuildConfig.VERSION_NAME),
@@ -164,6 +166,26 @@ fun SettingsScreen(nav: Nav, onLanguage: (String) -> Unit, onLockTurnedOn: () ->
             text = { Text(stringResource(if (dialog == "help") R.string.help_body else R.string.privacy_body)) },
             confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.done)) } },
         )
+        "crash" -> {
+            var count by remember { mutableStateOf(CrashLog.count(ctx)) }
+            AlertDialog(
+                onDismissRequest = { dialog = null },
+                title = { Text(stringResource(R.string.set_crash)) },
+                text = {
+                    Text(
+                        if (count == 0) stringResource(R.string.crash_none)
+                        else pluralStringResource(R.plurals.crash_count, count, count) + "\n\n" + stringResource(R.string.crash_body),
+                    )
+                },
+                confirmButton = {
+                    if (count > 0) TextButton(onClick = { CrashLog.share(ctx) }) { Text(stringResource(R.string.share)) }
+                    else TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.done)) }
+                },
+                dismissButton = {
+                    if (count > 0) TextButton(onClick = { CrashLog.clear(ctx); count = 0 }) { Text(stringResource(R.string.crash_clear)) }
+                },
+            )
+        }
         "wipe" -> {
             var typed by remember { mutableStateOf("") }
             val word = stringResource(R.string.wipe_word)

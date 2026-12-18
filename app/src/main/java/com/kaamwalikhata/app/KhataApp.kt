@@ -2,6 +2,7 @@ package com.kaamwalikhata.app
 
 import android.app.Application
 import android.content.Context
+import com.kaamwalikhata.app.crash.CrashLog
 import com.kaamwalikhata.app.data.KhataDb
 import com.kaamwalikhata.app.data.Repository
 import com.kaamwalikhata.app.data.Settings
@@ -33,6 +34,7 @@ class KhataApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        CrashLog.install(this)
         container = AppContainer(this)
         Reminders.createChannels(this)
         Reminders.scheduleAll(this)

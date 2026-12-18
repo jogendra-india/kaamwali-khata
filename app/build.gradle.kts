@@ -117,7 +117,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("robolectric.offline", "true")
     systemProperty("robolectric.usePreinstrumentedJars", "false")
     systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric-jars").get().asFile.absolutePath)
-    maxHeapSize = "2g"
+    systemProperty("screenshots.dir", layout.buildDirectory.dir("outputs/screenshots").get().asFile.absolutePath)
+    maxHeapSize = "3g"
     testLogging {
         events("failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

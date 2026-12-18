@@ -61,7 +61,8 @@ fun SlipScreen(nav: Nav, personId: String, month: YearMonth) {
     val b = snap?.byId(personId) ?: return
     val household = snap?.household?.name
     var lang by rememberSaveable { mutableStateOf("hi") }
-    val text = remember(b, month, lang, household) { slipText(Reminders.withLanguage(ctx, lang), b, month, household) }
+    val model = remember(b, month, lang, household) { slipModel(Reminders.withLanguage(ctx, lang), b, month, household) }
+    val text = remember(model) { slipText(model) }
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
@@ -84,6 +85,10 @@ fun SlipScreen(nav: Nav, personId: String, month: YearMonth) {
                 onClick = { sendWhatsApp(ctx, b.person.phone, text) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             ) { Text(stringResource(R.string.send_whatsapp)) }
+            OutlinedButton(
+                onClick = { SlipPdf.share(ctx, model, b.person.name, month, b.person.phone) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) { Text(stringResource(R.string.send_pdf)) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { copy(ctx, text) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.copy))
@@ -96,14 +101,27 @@ fun SlipScreen(nav: Nav, personId: String, month: YearMonth) {
     }
 }
 
-/** Builds the slip from string resources in the slip's language. Lines match S8 (AC-18). */
-fun slipText(l: Context, b: PersonBundle, month: YearMonth, household: String?): String {
+/** One line of the slip: a label and its value. */
+data class SlipRow(val label: String, val value: String)
+
+/** The slip's content in one language, shared by the WhatsApp text and the PDF so both match S8 (AC-18). */
+data class Slip(
+    val title: String,
+    val household: String?,
+    val name: String,
+    val month: String,
+    val lines: List<SlipRow>,
+    val payable: SlipRow,
+    val after: List<SlipRow>,
+    val notSettled: String?,
+    val footer: String,
+)
+
+fun slipModel(l: Context, b: PersonBundle, month: YearMonth, household: String?): Slip {
     val s = b.settlementFor(month)
     val r = b.computeForSettlement(month)
-    val sb = StringBuilder()
-    household?.takeIf { it.isNotBlank() }?.let { sb.append("*").append(it).append("*\n") }
-    sb.append("*").append(b.person.name).append("*, ").append(l.monthYear(month)).append("\n\n")
-    fun line(label: String, value: String) { sb.append(label).append(": ").append(value).append('\n') }
+    val rows = mutableListOf<SlipRow>()
+    fun line(label: String, value: String) { rows += SlipRow(label, value) }
     if (b.isVendor) {
         val unit = b.person.unit ?: QtyUnit.LITRE
         line(l.getString(R.string.slip_qty), qty(r.totalQtyMilli) + " " + l.getString(unit.labelRes()))
@@ -125,19 +143,46 @@ fun slipText(l: Context, b: PersonBundle, month: YearMonth, household: String?):
     (s?.carryInPaise ?: r.carryInPaise).takeIf { it != 0L }?.let { line(l.getString(R.string.line_carry), rupees(it)) }
     (s?.advanceRecoveredPaise ?: r.recoveryPaise).takeIf { it != 0L }?.let { line(l.getString(R.string.line_advance), "−" + rupees(it)) }
     (s?.priorPaymentsPaise ?: r.priorPaymentsPaise).takeIf { it != 0L }?.let { line(l.getString(R.string.line_prior), "−" + rupees(it)) }
-    line("*" + l.getString(R.string.line_payable) + "*", "*" + rupees(s?.payablePaise ?: r.payablePaise) + "*")
-    sb.append('\n')
+    val payable = SlipRow(l.getString(R.string.line_payable), rupees(s?.payablePaise ?: r.payablePaise))
+    val after = mutableListOf<SlipRow>()
+    var notSettled: String? = null
     if (s != null) {
         val date = Instant.ofEpochMilli(s.closedAt).atZone(ZoneId.systemDefault()).toLocalDate()
-        line(l.getString(R.string.slip_paid), rupees(s.paidPaise) + ", " + l.shortDate(date))
-        s.mode?.let { line(l.getString(R.string.slip_mode), l.getString(if (it == PayMode.UPI) R.string.mode_upi else R.string.mode_cash)) }
-        if (s.advancePendingPaise > 0) line(l.getString(R.string.slip_pending_adv), rupees(s.advancePendingPaise))
-        if (s.carryOutPaise != 0L) line(l.getString(R.string.slip_carry), rupees(s.carryOutPaise))
+        after += SlipRow(l.getString(R.string.slip_paid), rupees(s.paidPaise) + ", " + l.shortDate(date))
+        s.mode?.let { after += SlipRow(l.getString(R.string.slip_mode), l.getString(if (it == PayMode.UPI) R.string.mode_upi else R.string.mode_cash)) }
+        if (s.advancePendingPaise > 0) after += SlipRow(l.getString(R.string.slip_pending_adv), rupees(s.advancePendingPaise))
+        if (s.carryOutPaise != 0L) after += SlipRow(l.getString(R.string.slip_carry), rupees(s.carryOutPaise))
     } else {
-        sb.append(l.getString(R.string.slip_not_settled)).append('\n')
-        if (r.advanceOutstandingAfterPaise > 0) line(l.getString(R.string.slip_pending_adv), rupees(r.advanceOutstandingAfterPaise))
+        notSettled = l.getString(R.string.slip_not_settled)
+        if (r.advanceOutstandingAfterPaise > 0) after += SlipRow(l.getString(R.string.slip_pending_adv), rupees(r.advanceOutstandingAfterPaise))
     }
-    sb.append("\n_").append(l.getString(R.string.slip_footer)).append("_")
+    return Slip(
+        title = l.getString(R.string.pdf_title),
+        household = household?.takeIf { it.isNotBlank() },
+        name = b.person.name,
+        month = l.monthYear(month),
+        lines = rows,
+        payable = payable,
+        after = after,
+        notSettled = notSettled,
+        footer = l.getString(R.string.slip_footer),
+    )
+}
+
+/** Builds the WhatsApp text from string resources in the slip's language. Lines match S8 (AC-18). */
+fun slipText(l: Context, b: PersonBundle, month: YearMonth, household: String?): String = slipText(slipModel(l, b, month, household))
+
+fun slipText(m: Slip): String {
+    val sb = StringBuilder()
+    m.household?.let { sb.append("*").append(it).append("*\n") }
+    sb.append("*").append(m.name).append("*, ").append(m.month).append("\n\n")
+    fun line(label: String, value: String) { sb.append(label).append(": ").append(value).append('\n') }
+    m.lines.forEach { line(it.label, it.value) }
+    line("*" + m.payable.label + "*", "*" + m.payable.value + "*")
+    sb.append('\n')
+    m.notSettled?.let { sb.append(it).append('\n') }
+    m.after.forEach { line(it.label, it.value) }
+    sb.append("\n_").append(m.footer).append("_")
     return sb.toString()
 }
 
