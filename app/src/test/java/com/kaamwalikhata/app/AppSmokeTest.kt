@@ -7,6 +7,8 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -45,8 +47,13 @@ class AppSmokeTest {
             compose.onAllNodesWithText("Maid", substring = true).onFirst().scrollIfCan().performClick()
             compose.onNode(hasSetTextAction() and hasText("Monthly salary", substring = true)).scrollIfCan().performTextInput("6000")
             compose.onNodeWithText("Save").scrollIfCan().performClick()
-            compose.waitUntil(5_000) { compose.onAllNodesWithText("Sunita").fetchSemanticsNodes().isNotEmpty() }
-            compose.onAllNodesWithText("Didn’t come").onFirst().performClick()
+            // "Sunita" is also in the form's own field, so wait for the Today card's toggle instead.
+            try {
+                compose.waitUntil(10_000) { compose.onAllNodesWithText("Didn’t come").fetchSemanticsNodes().isNotEmpty() }
+            } catch (e: Throwable) {
+                throw AssertionError("Today card never showed:\n" + compose.onRoot().printToString(), e)
+            }
+            compose.onAllNodesWithText("Didn’t come").onFirst().scrollIfCan().performClick()
             compose.waitUntil(5_000) {
                 runBlocking { app.container.repo.current().all.firstOrNull()?.dayEntry(LocalDate.now())?.status } == DayStatus.ABSENT
             }
