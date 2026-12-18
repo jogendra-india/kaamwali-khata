@@ -159,7 +159,7 @@ class ScreenshotTest {
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
             unnamed += unnamedButtons(compose.onRoot().fetchSemanticsNode()).map { "${s.name}: $it" }
-            if (small) reportSmallTargets(s.name, lang, compose.onRoot().fetchSemanticsNode())
+            if (small) reportSmallTargets(File(dir, "a11y_targets_${lang}_$theme.txt"), s.name, compose.onRoot().fetchSemanticsNode())
         }
         // The PDF slip's page for last month, drawn at 2x into a PNG (PdfDocument itself needs a real phone).
         if (!small) runBlocking {
@@ -202,8 +202,8 @@ class ScreenshotTest {
         return out
     }
 
-    /** Prints tap targets under 48 dp and under 56 dp (AC-23) to the test log; reported, not failed. */
-    private fun reportSmallTargets(screen: String, lang: String, root: SemanticsNode) {
+    /** Lists tap targets under 48 dp and under 56 dp (AC-23) in a text file next to the screenshots; reported, not failed. */
+    private fun reportSmallTargets(out: File, screen: String, root: SemanticsNode) {
         val density = compose.activity.resources.displayMetrics.density
         fun walk(n: SemanticsNode) {
             if (n.config.contains(SemanticsActions.OnClick)) {
@@ -211,7 +211,7 @@ class ScreenshotTest {
                 val h = n.size.height / density
                 val name = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
                     ?: n.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString().orEmpty()
-                if (minOf(w, h) < 56f) println("A11Y $lang $screen ${"%.0f".format(w)}x${"%.0f".format(h)}dp ${if (minOf(w, h) < 48f) "UNDER48" else "UNDER56"} ${name.take(30)}")
+                if (minOf(w, h) < 56f) out.appendText("$screen ${"%.0f".format(w)}x${"%.0f".format(h)}dp ${if (minOf(w, h) < 48f) "UNDER48" else "UNDER56"} ${name.take(30)}\n")
             }
             n.children.forEach(::walk)
         }

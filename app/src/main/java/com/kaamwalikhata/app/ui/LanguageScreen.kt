@@ -1,6 +1,8 @@
 package com.kaamwalikhata.app.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -31,8 +33,10 @@ import java.util.Locale
 @Composable
 fun LanguageScreen(onChosen: (String) -> Unit) {
     var lang by rememberSaveable { mutableStateOf(if (Locale.getDefault().language == "hi") "hi" else "en") }
+    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp)) {
+    // The cards scroll on a small phone with large text, so Continue always keeps its full height.
     Column(
-        Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
+        Modifier.weight(1f).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Spacer(Modifier.height(24.dp))
@@ -42,7 +46,8 @@ fun LanguageScreen(onChosen: (String) -> Unit) {
         Spacer(Modifier.height(8.dp))
         LangCard("English", stringResource(R.string.lang_en_sample), lang == "en") { lang = "en" }
         LangCard("हिंदी", stringResource(R.string.lang_hi_sample), lang == "hi") { lang = "hi" }
-        Spacer(Modifier.weight(1f))
+    }
+        Spacer(Modifier.height(16.dp))
         Button(onClick = { onChosen(lang) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
             Text(if (lang == "hi") "आगे बढ़ें" else "Continue", style = MaterialTheme.typography.titleMedium)
         }

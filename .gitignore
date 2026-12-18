@@ -18,3 +18,4 @@ claude-skill/config.json
 /app/build
 /payroll/build
 /app/release
+*.bundle

@@ -45,9 +45,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -201,14 +198,14 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
 
             Text(stringResource(R.string.field_pay_type), style = MaterialTheme.typography.titleSmall)
             val types = PayType.entries
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                types.forEachIndexed { i, t ->
-                    SegmentedButton(
+            // Chips wrap to a second line on a small phone instead of breaking "Monthly salary" mid-word.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                types.forEach { t ->
+                    FilterChip(
                         selected = payType == t,
                         onClick = { payType = t },
-                        shape = SegmentedButtonDefaults.itemShape(i, types.size),
-                        label = { Text(stringResource(t.labelRes()), maxLines = 2) },
-                        modifier = Modifier.heightIn(min = 56.dp),
+                        label = { Text(stringResource(t.labelRes())) },
+                        modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
             }
@@ -335,13 +332,13 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                     }
                     if (payType == PayType.DAILY) {
                         Text(stringResource(R.string.field_unmarked), style = MaterialTheme.typography.titleSmall)
-                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                            listOf(true, false).forEachIndexed { i, v ->
-                                SegmentedButton(
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(true, false).forEach { v ->
+                                FilterChip(
                                     selected = unmarked == v,
                                     onClick = { unmarked = v },
-                                    shape = SegmentedButtonDefaults.itemShape(i, 2),
                                     label = { Text(stringResource(if (v) R.string.unmarked_present else R.string.unmarked_not)) },
+                                    modifier = Modifier.heightIn(min = 48.dp),
                                 )
                             }
                         }

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -253,7 +254,8 @@ private fun Calendar(b: PersonBundle, days: List<DayInfo>, onTap: (LocalDate) ->
                 Row(Modifier.fillMaxWidth()) {
                     for (i in 0 until 7) {
                         val info = week.getOrNull(i)
-                        Box(Modifier.weight(1f).aspectRatio(1f).padding(2.dp), contentAlignment = Alignment.Center) {
+                        // A vendor's day shows the date and the quantity, so its cell is taller to fit both with large text.
+                        Box(Modifier.weight(1f).aspectRatio(if (b.isVendor) 0.7f else 1f).padding(2.dp), contentAlignment = Alignment.Center) {
                             if (info != null) DayCell(b, info, k) { onTap(info.date) }
                         }
                     }
@@ -295,11 +297,11 @@ private fun DayCell(b: PersonBundle, info: DayInfo, k: com.kaamwalikhata.app.ui.
     Box(
         Modifier
             .fillMaxSize()
-            .clip(CircleShape)
+            .clip(if (b.isVendor) RoundedCornerShape(50) else CircleShape)
             .then(
                 when {
                     col == null -> Modifier
-                    auto -> Modifier.border(2.dp, col, CircleShape)
+                    auto -> Modifier.border(2.dp, col, if (b.isVendor) RoundedCornerShape(50) else CircleShape)
                     else -> Modifier.background(col)
                 },
             )
@@ -313,9 +315,9 @@ private fun DayCell(b: PersonBundle, info: DayInfo, k: com.kaamwalikhata.app.ui.
             else -> MaterialTheme.colorScheme.onSurface
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(label, color = textColor, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+            Text(label, color = textColor, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
             if (b.isVendor && !faded && info.resolved != Resolved.OFF) {
-                Text(qty(info.qtyMilli.toLong()), color = textColor, style = MaterialTheme.typography.labelSmall)
+                Text(qty(info.qtyMilli.toLong()), color = textColor, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false)
             }
         }
     }
