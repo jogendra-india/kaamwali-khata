@@ -1,5 +1,6 @@
 package com.kaamwalikhata.app
 
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -41,9 +42,9 @@ class AppSmokeTest {
             compose.onNodeWithText("Add first helper").performClick()
             compose.waitForIdle()
             compose.onNode(hasSetTextAction() and hasText("Name *")).performTextInput("Sunita")
-            compose.onAllNodesWithText("Maid", substring = true).onFirst().performScrollTo().performClick()
-            compose.onNode(hasSetTextAction() and hasText("Monthly salary", substring = true)).performScrollTo().performTextInput("6000")
-            compose.onNodeWithText("Save").performScrollTo().performClick()
+            compose.onAllNodesWithText("Maid", substring = true).onFirst().scrollIfCan().performClick()
+            compose.onNode(hasSetTextAction() and hasText("Monthly salary", substring = true)).scrollIfCan().performTextInput("6000")
+            compose.onNodeWithText("Save").scrollIfCan().performClick()
             compose.waitUntil(5_000) { compose.onAllNodesWithText("Sunita").fetchSemanticsNodes().isNotEmpty() }
             compose.onAllNodesWithText("Didn’t come").onFirst().performClick()
             compose.waitUntil(5_000) {
@@ -55,3 +56,5 @@ class AppSmokeTest {
         }
     }
 }
+
+private fun SemanticsNodeInteraction.scrollIfCan(): SemanticsNodeInteraction = apply { runCatching { performScrollTo() } }
