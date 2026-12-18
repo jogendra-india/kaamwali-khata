@@ -60,8 +60,11 @@ Build locally with `./gradlew :payroll:test :app:testDebugUnitTest assembleDebug
 
 - `payroll` (13 tests): the spec's worked examples E1 to E8, a full month with no taps (AC-6), a random-month check that the pay lines always add up (AC-13), carry-in and overpayment.
 - `RepositoryTest` (10 tests, Robolectric, in-memory Room): absent and undo (AC-7), confirm-all (AC-11), partial payment and overpayment (AC-15), advance recovery, reopening a paid month (AC-16), helper left (AC-17), export then import with a checksum of every table (AC-21), and no delete after settlement.
-- `AppSmokeTest`: opens the real app, adds a helper with three inputs (AC-2) and marks one absence (AC-7).
-- `ScreenshotTest` (AC-28): draws Today, Person, Pay, Slip and Month in English and Hindi, light and dark, at 1080 × 2160, and fails if any text is cut off. It also draws the PDF slip's page. Each release has the images as `kaamwali-khata-screenshots.zip`.
+- `AppSmokeTest`: opens the real app, adds a helper with three inputs (AC-2), checks Save stays off until the form is complete (AC-4), checks milk starts at 1 litre (AC-3) and marks one absence (AC-7).
+- `ScreenshotTest` (AC-28, AC-26, AC-23): draws 12 screens in English and Hindi, light and dark, at 360 dp, and again on a 320 dp phone with text at 1.3x. It fails if any text is cut off, a word breaks across lines, a button has no name for TalkBack, a zero amount shows a minus sign, or anything you tap other than a calendar day is under 56 dp. It also draws the PDF slip's page. Each release has the images and a tap-size report as `kaamwali-khata-screenshots.zip`.
+- `ContrastTest` (AC-23): every text colour is at least 4.5:1 on every surface in both themes, and body text is at least 16 sp.
+- `StringsTest`: every English string has a Hindi one with the same placeholders, Hindi has no stray English words, and no string has "()", escaped HTML, a doubled word or words about a lost streak (AC-1, AC-31).
+- `TextsTest`: unit words ("1 litre", "19 litres", "3 packets"), day counts, reminder names past three, and month totals that never show an overpayment as due.
 - `CrashLogTest`: the crash log records, counts, trims and clears.
 
 ## PDF slip
