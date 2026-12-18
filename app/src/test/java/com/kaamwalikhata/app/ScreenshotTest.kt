@@ -148,6 +148,7 @@ class ScreenshotTest {
         val clipped = mutableListOf<String>()
         val unnamed = mutableListOf<String>()
         val smallTargets = mutableListOf<String>()
+        val zeroMinus = mutableListOf<String>()
         val prefix = if (small) "small_" else ""
         val dir = File(System.getProperty("screenshots.dir") ?: "build/outputs/screenshots").apply { mkdirs() }
         Screen.entries.forEachIndexed { i, s ->
@@ -160,6 +161,7 @@ class ScreenshotTest {
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
             unnamed += unnamedButtons(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
+            zeroMinus += textsMatching(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode(), Regex("−₹0(?![0-9,])")).map { "${s.name}: $it" }
             if (small) smallTargets += reportSmallTargets(File(dir, "a11y_targets_${lang}_$theme.txt"), s.name, compose.onRoot().fetchSemanticsNode())
         }
         // The PDF slip's page for last month, drawn at 2x into a PNG (PdfDocument itself needs a real phone).
@@ -173,6 +175,7 @@ class ScreenshotTest {
         }
         assertTrue("Clipped text in $prefix$lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
         assertTrue("Buttons with no name for TalkBack in $prefix$lang/$theme:\n" + unnamed.joinToString("\n"), unnamed.isEmpty())
+        assertTrue("A minus sign on a zero amount in $prefix$lang/$theme:\n" + zeroMinus.joinToString("\n"), zeroMinus.isEmpty())
         assertTrue("Touch targets under 56 dp in $prefix$lang/$theme (AC-23):\n" + smallTargets.joinToString("\n"), smallTargets.isEmpty())
     }
 
@@ -186,6 +189,16 @@ class ScreenshotTest {
             val start = r.getLineStart(i)
             end in 1..t.length && start in t.indices && wordChar(t[end - 1]) && wordChar(t[start])
         }
+    }
+
+    private fun textsMatching(root: SemanticsNode, re: Regex): List<String> {
+        val out = mutableListOf<String>()
+        fun walk(n: SemanticsNode) {
+            n.config.getOrNull(SemanticsProperties.Text)?.forEach { if (re.containsMatchIn(it.text)) out += it.text }
+            n.children.forEach(::walk)
+        }
+        walk(root)
+        return out
     }
 
     /** Anything you can tap with no text or content description on it or inside it, which TalkBack reads (AC-26). */

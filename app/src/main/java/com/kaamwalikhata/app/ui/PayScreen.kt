@@ -185,7 +185,7 @@ fun PayLines(r: com.kaamwalikhata.payroll.MonthResult) {
         if (r.leaveDeductionPaise != 0L || r.leaveUsedHalf > 0) {
             AmountLine(
                 stringResource(R.string.line_deduction),
-                "−" + rupees(r.leaveDeductionPaise),
+                if (r.leaveDeductionPaise == 0L) rupees(0) else "−" + rupees(r.leaveDeductionPaise),
                 note = stringResource(R.string.line_deduction_note, halves(r.leaveFreeUsedHalf), halves(r.allowanceHalf)),
             )
         }
