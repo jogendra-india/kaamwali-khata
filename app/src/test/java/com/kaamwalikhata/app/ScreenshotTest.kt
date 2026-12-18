@@ -35,7 +35,10 @@ import com.kaamwalikhata.app.ui.Nav
 import com.kaamwalikhata.app.ui.PayScreen
 import com.kaamwalikhata.app.ui.PersonScreen
 import com.kaamwalikhata.app.ui.ProvideUndo
+import com.kaamwalikhata.app.ui.SlipPdf
 import com.kaamwalikhata.app.ui.SlipScreen
+import com.kaamwalikhata.app.ui.slipModel
+import com.kaamwalikhata.app.notify.Reminders
 import com.kaamwalikhata.app.ui.TodayScreen
 import com.kaamwalikhata.payroll.DayStatus
 import com.kaamwalikhata.payroll.MoneyType
@@ -119,7 +122,14 @@ class ScreenshotTest {
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
         }
-        File(dir, "clipcheck_${lang}_$theme.txt").writeText(clipped.joinToString("\n"))
+        // The PDF slip for last month, in the screen's language (kept with the screenshots).
+        runBlocking {
+            val b = app.container.repo.current().byId(sunita)!!
+            val slip = slipModel(Reminders.withLanguage(app, lang), b, prev, app.container.repo.current().household?.name)
+            runCatching { SlipPdf.write(app, slip, File(dir, "slip_${lang}.pdf")) }
+                .onFailure { File(dir, "slip_${lang}_error.txt").writeText(it.stackTraceToString()) }
+        }
+        assertTrue("Clipped text in $lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
     }
 
     /** Draws the activity's window into a bitmap (PixelCopy isn't available under Robolectric). */
@@ -140,12 +150,16 @@ class ScreenshotTest {
                 val results = mutableListOf<TextLayoutResult>()
                 if (get(results) == true) {
                     val r = results.firstOrNull()
-                    // Height overflow isn't checked: under Robolectric every text reports it.
-                    val cut = r != null && (r.didOverflowWidth || (0 until r.lineCount).any { r.isLineEllipsized(it) })
+                    // Compare the drawn lines with the box. (didOverflowWidth compares the paragraph's
+                    // max width, which is always true for wrap-content text, so it isn't used.)
+                    val cut = r != null && r.lineCount > 0 && (
+                        (0 until r.lineCount).any { r.isLineEllipsized(it) || r.getLineRight(it) > r.size.width + 1f } ||
+                            r.getLineBottom(r.lineCount - 1) > r.size.height + 1f
+                        )
                     if (cut) {
                         val text = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
                             ?: n.config.getOrNull(SemanticsProperties.EditableText)?.text
-                        out += text.orEmpty() + " [size=${r.size} max=${r.layoutInput.constraints.maxWidth} mp=${r.multiParagraph.width}x${r.multiParagraph.height} lines=${r.lineCount}]"
+                        out += text.orEmpty() + " (box ${r.size}, lines ${r.lineCount})"
                     }
                 }
             }
@@ -164,7 +178,7 @@ class ScreenshotTest {
         val hi = lang == "hi"
         val cur = YearMonth.from(today)
         val prev = cur.minusMonths(1)
-        val start = prev.minusMonths(1).atDay(1)
+        val start = prev.atDay(1)
         fun form(name: String, role: Role, pay: PayType, paise: Long, phone: String? = null, unit: QtyUnit? = null) = PersonForm(
             name = name, role = role, payType = pay, amountPaise = paise,
             unit = unit, defaultQtyMilli = unit?.let { 1000 }, weeklyOffMask = 0, startDate = start,
