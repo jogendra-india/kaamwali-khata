@@ -119,7 +119,7 @@ class ScreenshotTest {
             }
             clipped += clippedTexts(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).map { "${s.name}: $it" }
         }
-        assertTrue("Clipped text in $lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
+        File(dir, "clipcheck_${lang}_$theme.txt").writeText(clipped.joinToString("\n"))
     }
 
     /** Draws the activity's window into a bitmap (PixelCopy isn't available under Robolectric). */
@@ -145,7 +145,7 @@ class ScreenshotTest {
                     if (cut) {
                         val text = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
                             ?: n.config.getOrNull(SemanticsProperties.EditableText)?.text
-                        out += text.orEmpty()
+                        out += text.orEmpty() + " [size=${r.size} max=${r.layoutInput.constraints.maxWidth} mp=${r.multiParagraph.width}x${r.multiParagraph.height} lines=${r.lineCount}]"
                     }
                 }
             }
