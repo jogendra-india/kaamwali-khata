@@ -132,7 +132,7 @@ class ScreenshotTest {
         return bmp!!
     }
 
-    /** Text whose layout overflowed its box, so some of it is cut off on screen. */
+    /** Text that ran wider than its box or was cut short with an ellipsis. */
     private fun clippedTexts(root: SemanticsNode): List<String> {
         val out = mutableListOf<String>()
         fun walk(n: SemanticsNode) {
@@ -140,7 +140,9 @@ class ScreenshotTest {
                 val results = mutableListOf<TextLayoutResult>()
                 if (get(results) == true) {
                     val r = results.firstOrNull()
-                    if (r != null && r.hasVisualOverflow) {
+                    // Height overflow isn't checked: under Robolectric every text reports it.
+                    val cut = r != null && (r.didOverflowWidth || (0 until r.lineCount).any { r.isLineEllipsized(it) })
+                    if (cut) {
                         val text = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
                             ?: n.config.getOrNull(SemanticsProperties.EditableText)?.text
                         out += text.orEmpty()
