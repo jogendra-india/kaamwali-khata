@@ -152,8 +152,8 @@ class ScreenshotTest {
                     val r = results.firstOrNull()
                     // Compare the drawn lines with the box. (didOverflowWidth compares the paragraph's
                     // max width, which is always true for wrap-content text, so it isn't used.)
-                    val cut = r != null && r.lineCount > 0 && (
-                        (0 until r.lineCount).any { r.isLineEllipsized(it) || r.getLineRight(it) > r.size.width + 1f } ||
+                    val cut = r != null && r.lineCount > 0 && (r.size.width == 0 ||
+                        (0 until r.lineCount).any { r.isLineEllipsized(it) || r.getLineRight(it) - r.getLineLeft(it) > r.size.width + 1f } ||
                             r.getLineBottom(r.lineCount - 1) > r.size.height + 1f
                         )
                     if (cut) {

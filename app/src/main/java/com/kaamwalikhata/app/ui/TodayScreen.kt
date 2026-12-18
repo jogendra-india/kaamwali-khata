@@ -344,17 +344,20 @@ private fun PersonCard(
                 reorder -> Unit
                 b.isVendor -> {
                     val unit = b.person.unit ?: QtyUnit.LITRE
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        QtyStepper(
-                            valueMilli = info.qtyMilli,
-                            stepMilli = unit.stepMilli,
-                            onChange = { q -> write(if (q == 0) DayStatus.ABSENT else DayStatus.PRESENT, q, R.string.saved) },
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(unit.labelRes()), modifier = Modifier.weight(1f))
+                    // Stepper and unit on one line, "Didn't come" under it, so nothing is squeezed on a small phone.
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            QtyStepper(
+                                valueMilli = info.qtyMilli,
+                                stepMilli = unit.stepMilli,
+                                onChange = { q -> write(if (q == 0) DayStatus.ABSENT else DayStatus.PRESENT, q, R.string.saved) },
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Text(stringResource(unit.labelRes()), maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyLarge)
+                        }
                         OutlinedButton(
                             onClick = { tap(); write(DayStatus.ABSENT, 0, R.string.marked_absent) },
-                            modifier = Modifier.heightIn(min = 56.dp),
+                            modifier = Modifier.padding(top = 8.dp).heightIn(min = 56.dp),
                         ) { Text(stringResource(R.string.absent)) }
                     }
                 }
