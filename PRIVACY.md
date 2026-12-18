@@ -1,0 +1,12 @@
+# Privacy
+
+Kaamwali Khata keeps all data on your phone.
+
+- **What it stores:** your helpers' names, roles, phone numbers (optional), pay, attendance, payments and advances, and your app settings.
+- **Where:** in the app's private storage on the phone. Nothing is sent to any server. The app has no account, no ads and no analytics.
+- **Sharing:** a salary slip leaves the phone only when you tap Send or Share and pick an app such as WhatsApp.
+- **Backup:** Export writes one file to a place you choose. Anyone with that file can read it, so keep it safe.
+- **Lock:** you can turn on a fingerprint or screen-lock check in Settings.
+- **Deleting:** Settings → Delete all data erases everything. Uninstalling the app also erases it.
+
+Permissions it asks for: notifications (evening reminder), and biometrics if you turn on the lock.
