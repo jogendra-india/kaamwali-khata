@@ -40,13 +40,15 @@ Changing from debug to release signing means uninstalling the debug build once, 
 | S1 | Language |
 | S2 | Add or edit a helper (three required fields) |
 | S3 | Today: one-tap Came / Didn't come / Half day, vendor quantity steppers |
-| S5 | Person: month calendar, running total, advances and bonus |
-| S8 | Pay salary: line-by-line maths, cash or UPI, celebration |
+| S5 | Person: month calendar, running total, advances and bonus, pay changes over time |
+| S8 | Pay salary: line-by-line maths, cash or UPI, a button that opens your UPI app with her UPI ID and the amount filled in, celebration |
 | S9 | Salary slip: Hindi or English, as a WhatsApp message or a PDF, share, copy |
 | S10 | Month: everyone's total, paid and pending |
-| S11 | Settings: language, reminder time, payday, lock, chime, crash report |
+| S11 | Settings: language, homes (add a second home such as the parents' house), reminder time, payday, lock, chime, crash report |
 | S12 | Past helpers |
-| S13 | Backup: export and import a JSON file |
+| S13 | Backup: export and import a JSON file; two phones, one khata (send the khata to the other phone and combine it there) |
+| Widget | Home-screen widget: today's helpers and an Everyone came button |
+| Recap | Monthly recap with a Share as picture button |
 
 ## Project layout
 
@@ -66,6 +68,9 @@ Build locally with `./gradlew :payroll:test :app:testDebugUnitTest assembleDebug
 - `StringsTest`: every English string has a Hindi one with the same placeholders, Hindi has no stray English words, and no string has "()", escaped HTML, a doubled word or words about a lost streak (AC-1, AC-31).
 - `TextsTest`: unit words ("1 litre", "19 litres", "3 packets"), day counts, reminder names past three, and month totals that never show an overpayment as due.
 - `CrashLogTest`: the crash log records, counts, trims and clears.
+- `UpiAndMigrationTest`: the UPI pay link, which UPI IDs are accepted, the UPI ID in the backup, and a version 1 database upgrading to version 2 with every helper kept.
+- `FamilyMergeTest`: a new phone joins the khata from a file, changes travel both ways, the later change to the same day wins on both phones, deletes travel, and a month settled on both phones is paid once.
+- `RepositoryTest` also checks a second home keeps its own helpers and that both homes go into one backup.
 
 ## PDF slip
 
@@ -95,10 +100,12 @@ The listing pack is in [`play/`](play/README.md): title and descriptions in Engl
 
 ## Not built yet
 
-- Macrobenchmark for cold start and scrolling (AC-32). It needs a real phone or emulator.
-- The crash-free rate from a closed test (AC-33); the on-phone crash log is the first step.
-- Automated accessibility checks (AC-23, AC-26) and the manual first-user study (AC-5).
-- Recap picture share.
-- Sync between two phones. This would need a backend (for example Firebase Auth and Firestore) and is planned for phase 2. The MVP needs no backend.
+- Live sync between phones, phone login and automatic cloud backup. These need a server and an account (for example Firebase Auth and Firestore). For now two phones share the khata by sending a file (Backup, Two phones, one khata).
+- The Parivaar paid plan and referrals. They need Google Play billing and a Play Console listing.
+- Marathi, Telugu, Tamil, Bengali and Kannada. The spec asks for a native speaker to check each one first.
+- A custom pay cycle (for example the 15th to the 14th). Every month is still the calendar month.
+- An app for the helper herself.
+- Calendar days are 56 dp tall but about 46 dp wide on a 360 dp phone, because seven fit across.
+- Macrobenchmark for cold start and scrolling (AC-32), the crash-free rate from a closed test (AC-33) and the first-user study (AC-5). These need real phones and people.
 
 See [PRIVACY.md](PRIVACY.md) for what the app stores.
