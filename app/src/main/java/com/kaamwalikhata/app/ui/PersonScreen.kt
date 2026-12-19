@@ -190,6 +190,7 @@ fun PersonScreen(nav: Nav, personId: String, initialMonth: YearMonth?) {
                 }
             }
             Activity(b, month, readOnly)
+            RateHistory(b)
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -236,7 +237,7 @@ private fun Calendar(b: PersonBundle, days: List<DayInfo>, onTap: (LocalDate) ->
     val ctx = LocalContext.current
     val k = Khata.colors
     KCard {
-        Column(Modifier.padding(12.dp)) {
+        Column(Modifier.padding(horizontal = 4.dp, vertical = 12.dp)) {
             Row(Modifier.fillMaxWidth()) {
                 DayOfWeek.entries.forEach {
                     Text(
@@ -255,8 +256,8 @@ private fun Calendar(b: PersonBundle, days: List<DayInfo>, onTap: (LocalDate) ->
                 Row(Modifier.fillMaxWidth()) {
                     for (i in 0 until 7) {
                         val info = week.getOrNull(i)
-                        // A vendor's day shows the date and the quantity, so its cell is taller to fit both with large text.
-                        Box(Modifier.weight(1f).aspectRatio(if (b.isVendor) 0.6f else 1f).padding(2.dp), contentAlignment = Alignment.Center) {
+                        // The whole column width and at least 56 dp of height can be tapped, not only the circle.
+                        Box(Modifier.weight(1f).heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
                             if (info != null) DayCell(b, info, k) { onTap(info.date) }
                         }
                     }
@@ -295,19 +296,29 @@ private fun DayCell(b: PersonBundle, info: DayInfo, k: com.kaamwalikhata.app.ui.
         Resolved.OFF_WORKED -> stringResource(R.string.worked_off_day)
         else -> ""
     }
+    val shape = if (b.isVendor) RoundedCornerShape(50) else CircleShape
     Box(
         Modifier
-            .fillMaxSize()
-            .clip(if (b.isVendor) RoundedCornerShape(50) else CircleShape)
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clickable(enabled = !faded, onClick = onTap)
+            .semantics { contentDescription = desc },
+        contentAlignment = Alignment.Center,
+    ) {
+    // A vendor's day shows the date and the quantity, so its pill is taller to fit both with large text.
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(2.dp)
+            .aspectRatio(if (b.isVendor) 0.6f else 1f)
+            .clip(shape)
             .then(
                 when {
                     col == null -> Modifier
-                    auto -> Modifier.border(2.dp, col, if (b.isVendor) RoundedCornerShape(50) else CircleShape)
+                    auto -> Modifier.border(2.dp, col, shape)
                     else -> Modifier.background(col)
                 },
-            )
-            .clickable(enabled = !faded, onClick = onTap)
-            .semantics { contentDescription = desc },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         val textColor = when {
@@ -321,6 +332,7 @@ private fun DayCell(b: PersonBundle, info: DayInfo, k: com.kaamwalikhata.app.ui.
                 Text(qty(info.qtyMilli.toLong()), color = textColor, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false)
             }
         }
+    }
     }
 }
 
@@ -376,6 +388,33 @@ fun maths(ctx: android.content.Context, b: PersonBundle, r: com.kaamwalikhata.pa
         }
         PayType.DAILY -> ctx.getString(R.string.maths_daily, ctx.daysText(r.daysWorkedHalf), rate)
         PayType.PER_UNIT -> ctx.getString(R.string.maths_unit, ctx.qtyWithUnit(r.totalQtyMilli, unit), ctx.getString(R.string.per_unit_line, rate, ctx.getString(if (unit == QtyUnit.HALF_LITRE_PACKET) R.string.unit_litre else unit.labelRes())))
+    }
+}
+
+/** Every pay change, newest first (phase 2 "salary revision history shown in UI"). Shown once there are two or more. */
+@Composable
+private fun RateHistory(b: PersonBundle) {
+    val ctx = LocalContext.current
+    val list = b.rates.sortedByDescending { it.effectiveFrom }
+    if (list.size < 2) return
+    val p = b.person
+    KCard {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.rate_history), style = MaterialTheme.typography.titleMedium)
+            list.forEachIndexed { i, r ->
+                val amount = rupees(r.amountPaise)
+                val value = when (p.payType) {
+                    PayType.MONTHLY -> stringResource(R.string.per_month, amount)
+                    PayType.DAILY -> stringResource(R.string.per_day, amount)
+                    PayType.PER_UNIT -> stringResource(R.string.per_unit_line, amount, ctx.unitWord(1000, p.unit ?: QtyUnit.LITRE))
+                }
+                AmountLine(
+                    stringResource(if (i == 0) R.string.rate_since_now else R.string.rate_since, ctx.longDate(r.effectiveFrom.toDate())),
+                    value,
+                    strong = i == 0,
+                )
+            }
+        }
     }
 }
 

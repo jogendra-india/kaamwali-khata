@@ -330,6 +330,8 @@ class ScreenshotTest {
         if (today.dayOfMonth > 2) repo.setDay(milk, day(2), DayStatus.PRESENT, qtyMilli = 2000)
         repo.addMoney(ramesh, MoneyType.ADVANCE, 2000_00, day(1), null, RecoveryMode.FULL)
         repo.addMoney(sunita, MoneyType.BONUS, 500_00, day(1), null)
+        // A raise from this month, so the person screen shows the pay changes card.
+        repo.editPerson(sunita, form(if (hi) "सुनीता" else "Sunita", Role.MAID, PayType.MONTHLY, 6500_00, "9876543210"), cur.atDay(1))
         return listOf(sunita, ramesh, lakshmi, milk)
     }
 }

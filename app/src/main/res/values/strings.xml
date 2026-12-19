@@ -440,4 +440,11 @@
         <item quantity="one">kg</item>
         <item quantity="other">kg</item>
     </plurals>
+    <string name="rate_history">Pay changes</string>
+    <string name="rate_since_now">Now, from %1$s</string>
+    <string name="rate_since">From %1$s</string>
+    <string name="widget_label">Today’s helpers</string>
+    <string name="widget_title">Today, %1$s</string>
+    <string name="widget_empty">No one is due today.</string>
+    <string name="widget_unmarked">Not marked</string>
 </resources>

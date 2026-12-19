@@ -22,6 +22,7 @@ import com.kaamwalikhata.app.ui.monthTotals
 import com.kaamwalikhata.app.ui.qtyWithUnit
 import com.kaamwalikhata.app.ui.slipText
 import com.kaamwalikhata.app.ui.unitWord
+import com.kaamwalikhata.app.widget.widgetModel
 import com.kaamwalikhata.payroll.DayStatus
 import com.kaamwalikhata.payroll.PayType
 import kotlinx.coroutines.runBlocking
@@ -154,5 +155,23 @@ class TextsTest {
         val words = text.split(Regex("[\\s,.;:!?।*_]+")).filter { it.any(Char::isLetter) }
         val twice = words.zipWithNext().firstOrNull { (a, b) -> a.equals(b, ignoreCase = true) }
         assertTrue("\"${twice?.first}\" twice in:\n$text", twice == null)
+    }
+
+    @Test
+    fun widgetShowsTodayAndOffersEveryoneCameOnlyWhileSomeoneIsUnconfirmed() = runBlocking {
+        val sunita = repo.addPerson(form("Sunita", Role.MAID, PayType.MONTHLY, 6000_00))
+        repo.addPerson(form("Milkman", Role.MILK, PayType.PER_UNIT, 64_00, QtyUnit.LITRE))
+        repo.setDay(sunita, today, DayStatus.ABSENT)
+        var w = widgetModel(en, repo.current(), today)
+        assertEquals(listOf("Sunita" to "Didn’t come", "Milkman" to "1 litre"), w.rows.map { it.name to it.status })
+        assertTrue(w.anyAuto)
+        assertTrue(w.title, w.title.startsWith("Today, "))
+        repo.confirmAll(today)
+        w = widgetModel(en, repo.current(), today)
+        assertFalse(w.anyAuto)
+        assertEquals(en.getString(R.string.n_done), w.doneText)
+        val h = widgetModel(hi, repo.current(), today)
+        assertTrue(h.title, h.title.startsWith("आज, "))
+        (w.rows + h.rows).forEach { assertFalse(it.status, it.status.contains("()")) }
     }
 }

@@ -414,4 +414,11 @@
         <item quantity="one">किलो</item>
         <item quantity="other">किलो</item>
     </plurals>
+    <string name="rate_history">तनख्वाह में बदलाव</string>
+    <string name="rate_since_now">अभी, %1$s से</string>
+    <string name="rate_since">%1$s से</string>
+    <string name="widget_label">आज के मददगार</string>
+    <string name="widget_title">आज, %1$s</string>
+    <string name="widget_empty">आज किसी का दिन नहीं है।</string>
+    <string name="widget_unmarked">दर्ज नहीं</string>
 </resources>

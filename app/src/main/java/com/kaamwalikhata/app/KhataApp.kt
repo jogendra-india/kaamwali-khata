@@ -15,6 +15,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import com.kaamwalikhata.app.widget.TodayWidget
 
 /** Manual dependency container: one database, one repository, one settings store. */
 class AppContainer(context: Context) {
@@ -38,6 +43,13 @@ class KhataApp : Application() {
         container = AppContainer(this)
         Reminders.createChannels(this)
         Reminders.scheduleAll(this)
+        // Keep the home-screen widget in step with every change, from the app, a notification or the widget.
+        container.scope.launch {
+            container.snapshot.filterNotNull().collectLatest {
+                delay(500)
+                TodayWidget.refresh(this@KhataApp)
+            }
+        }
     }
 }
 
