@@ -30,7 +30,7 @@ maid salary, kaamwali, bai salary, maid attendance, household staff, cook salary
 
 Feature graphic spec: teal background (#0E7C7B), the app icon on the left, "Kaamwali Khata" in white Mukta Bold, "कामवाली खाता" in marigold (#F4A300), and the line "Haazri aur salary ka hisaab, ek tap mein." Keep important content away from the outer 15%, because Play can crop it. [`make_graphics.py`](graphics/make_graphics.py) redraws both images (Pillow with libraqm, run from the repo root: `python3 play/graphics/make_graphics.py app/src/main/res/font play/graphics`).
 
-The screenshots are 1080 × 2160 and come straight from the app: the `ScreenshotTest` unit test draws Today, Person, Pay, Slip and Month in English and Hindi, light and dark, with sample data. The light-theme ones are in [screenshots/](screenshots), and every GitHub release has all of them as `kaamwali-khata-screenshots.zip`. Upload the five `en_light_*` images to the English listing and the five `hi_light_*` images to the Hindi listing.
+The listing screenshots are 1080 × 1920 (exactly 9:16) and were taken on an Android emulator (Pixel 2 profile) with fake sample helpers: Today, Person, Pay, Slip and Month. Upload the `en_*` images to the English listing and the `hi_*` images to the Hindi listing. The `ScreenshotTest` unit test still draws 1080 × 2160 shots for every GitHub release, but Play wants 9:16, so use the emulator ones for the listing. `pdf_slip_*.png` show the PDF slip and are not for the listing.
 
 ## Store settings
 
@@ -39,7 +39,7 @@ The screenshots are 1080 × 2160 and come straight from the app: the `Screenshot
 - **Free or paid:** Free
 - **Ads:** No ads
 - **Contact email:** your developer email (required by Play)
-- **Privacy policy URL:** https://github.com/jogendra-india/kaamwali-khata/blob/main/PRIVACY.md
+- **Privacy policy URL:** https://jogendra-india.github.io/jd-labs-apps/kaamwali-khata/privacy/
 
 ## App content answers
 
@@ -57,6 +57,6 @@ These match how the app works today. Check them again if the app changes.
 
 ## Before the first upload
 
-1. Add the four signing secrets to this repo so CI builds a release-signed APK (see the main README). For Play, also build an Android App Bundle: `./gradlew bundleRelease` with the same secrets.
-2. Enrol in Play App Signing when you create the app, and keep the upload key safe.
+1. Build and sign on the local machine, never on CI: `D:\Android\build-app.ps1 kaamwali -Release` makes the signed APK and the Play AAB in `D:\Android\out\`. The key stays outside git in `D:\Repos\kaamwali-signing\`, which also keeps the last versionCode. CI keeps building debug APKs and running the tests.
+2. Enrol in Play App Signing with this same key (Key management → Change key → export with PEPK), so the Play build and the GitHub APK share one signature. Keep a backup of the signing folder.
 3. New personal developer accounts must run a closed test with at least 12 testers for 14 days before going to production.

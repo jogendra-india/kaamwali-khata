@@ -18,20 +18,13 @@ Android asks to allow installs from this source the first time.
 
 ## Signing
 
-The workflow uses the same secret names as the Yaad app:
+Release builds are signed on the developer's machine only. CI never holds the key, so the GitHub release APK is debug-signed and is meant for quick testing.
 
-| Secret | What it holds |
-|---|---|
-| `KEYSTORE_BASE64` | the `.jks` keystore, base64-encoded |
-| `KEYSTORE_PASSWORD` | the keystore password |
-| `KEY_ALIAS` | the key alias |
-| `KEY_PASSWORD` | the key password |
+- Key: `kaamwali-release.p12` (alias `kaamwali`), kept outside git in a separate signing folder with its passwords and the last versionCode used. Never commit a keystore or a password.
+- Build: `D:\Android\build-app.ps1 kaamwali -Release` runs the tests, then makes the signed APK and the Play AAB with the next versionCode.
+- `app/build.gradle.kts` reads the key from `KHATA_KEYSTORE`, `KHATA_KEYSTORE_PASSWORD`, `KHATA_KEY_ALIAS` and `KHATA_KEY_PASSWORD`; without them a release build is unsigned.
 
-Secrets belong to one repository, so add these four under **Settings → Secrets and variables → Actions** in this repo.
-With them, CI builds a release-signed APK. Without them, it builds a debug-signed APK.
-Never commit a keystore or a password to this repo.
-
-Changing from debug to release signing means uninstalling the debug build once, because Android refuses an update signed with a different key. Export a backup first (Settings → Backup and restore).
+A debug build cannot be updated by a release-signed one: uninstall once (export a backup first, Settings → Backup and restore).
 
 ## Screens
 

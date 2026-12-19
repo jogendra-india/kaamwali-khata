@@ -35,7 +35,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kaamwalikhata.app.R
@@ -79,7 +85,8 @@ fun SlipScreen(nav: Nav, personId: String, month: YearMonth) {
                 FilterChip(selected = lang == "en", onClick = { lang = "en" }, label = { Text("English") })
             }
             KCard(color = MaterialTheme.colorScheme.surfaceVariant) {
-                Text(text, modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
+                // Show *bold* and _italic_ the way WhatsApp will, not as raw marks.
+                Text(whatsAppStyled(text), modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
             }
             Button(
                 onClick = { sendWhatsApp(ctx, b.person.phone, text) },
@@ -184,6 +191,21 @@ fun slipText(m: Slip): String {
     m.after.forEach { line(it.label, it.value) }
     sb.append("\n_").append(m.footer).append("_")
     return sb.toString()
+}
+
+// WhatsApp's rule: a mark pair counts only at word edges and must hug non-space text.
+private val waMark = Regex("""(?<![\p{L}\p{N}*_])([*_])(\S(?:[^\n]*?\S)?)\1(?![\p{L}\p{N}*_])""")
+
+/** The slip text with WhatsApp's *bold* and _italic_ marks turned into styles, for the preview. */
+fun whatsAppStyled(text: String): AnnotatedString = buildAnnotatedString {
+    var at = 0
+    for (m in waMark.findAll(text)) {
+        append(text, at, m.range.first)
+        val style = if (m.groupValues[1] == "*") SpanStyle(fontWeight = FontWeight.Bold) else SpanStyle(fontStyle = FontStyle.Italic)
+        withStyle(style) { append(m.groupValues[2]) }
+        at = m.range.last + 1
+    }
+    append(text, at, text.length)
 }
 
 fun sendWhatsApp(ctx: Context, phone: String?, text: String) {
