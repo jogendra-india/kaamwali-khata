@@ -424,11 +424,31 @@
     <string name="recap_share">तस्वीर बनाकर भेजें</string>
     <string name="field_upi">UPI ID (ज़रूरी नहीं)</string>
     <string name="field_upi_help">ऐप से GPay, PhonePe या Paytm से पैसे देने के लिए</string>
-    <string name="err_upi">यह UPI ID नहीं लगती, जैसे name@okaxis</string>
+    <string name="err_upi">यह सही UPI ID नहीं लगती, इसके बीच में @ होता है</string>
     <string name="upi_add_id">यहाँ से पैसे देने के लिए बदलें में %1$s की UPI ID जोड़ें।</string>
     <string name="upi_pay">%2$s को %1$s दें</string>
     <string name="upi_choose">किससे दें</string>
     <string name="upi_note">%1$s की तनख्वाह</string>
     <string name="upi_then_paid">आपका UPI ऐप रकम भरकर खुलेगा। वहाँ जाँचकर पैसे दें, फिर लौटकर दे दिया दबाएँ।</string>
     <string name="upi_no_app">इस फ़ोन में कोई UPI ऐप नहीं मिला।</string>
+    <string name="home_n">घर %1$d</string>
+    <string name="homes_title">घर</string>
+    <string name="homes_help">आज, महीना, याद दिलाना और विजेट यहाँ चुने गए घर के हिसाब से दिखते हैं। हर घर के अपने मददगार और पर्ची का नाम होता है।</string>
+    <string name="homes_add">एक और घर जोड़ें</string>
+    <string name="homes_add_body">जैसे आपके माता-पिता का घर। उसके मददगार इस घर से अलग रहेंगे।</string>
+    <string name="homes_name">घर का नाम</string>
+    <string name="homes_add_button">जोड़ें</string>
+    <string name="homes_remove">%1$s हटाएँ (इसमें कोई नहीं है)</string>
+    <string name="family_title">दो फ़ोन, एक खाता</string>
+    <string name="family_body">अपना खाता पति या पत्नी के फ़ोन पर भेजें, जैसे WhatsApp पर। उस फ़ोन पर यही स्क्रीन खोलें और “दूसरे फ़ोन से जोड़ें” से फ़ाइल चुनें। दोनों फ़ोन पर किए बदलाव मिल जाते हैं; जहाँ दोनों ने एक ही चीज़ बदली, वहाँ बाद वाला बदलाव रहता है। समय-समय पर दोनों तरफ़ से करें। नए फ़ोन पर किसी को जोड़ने से पहले फ़ाइल जोड़ें।</string>
+    <string name="family_send">दूसरे फ़ोन पर भेजें</string>
+    <string name="family_add">दूसरे फ़ोन से जोड़ें</string>
+    <string name="family_send_text">कामवाली खाता की फ़ाइल। कामवाली खाता खोलें, फिर सेटिंग्स, बैकअप और रिस्टोर, दूसरे फ़ोन से जोड़ें, और यह फ़ाइल चुनें।</string>
+    <string name="family_confirm">इस फ़ोन का खाता दूसरे फ़ोन की फ़ाइल (%1$s) से मिलाएँ? इस फ़ोन का कुछ नहीं जाएगा, सिवाय वहाँ के जहाँ दूसरे फ़ोन ने वही चीज़ बाद में बदली।</string>
+    <string name="family_combine">मिलाएँ</string>
+    <string name="family_nothing_new">उस फ़ाइल में कुछ नया नहीं है।</string>
+    <plurals name="family_done">
+        <item quantity="one">मिल गया: %1$d बदलाव जुड़ा।</item>
+        <item quantity="other">मिल गया: %1$d बदलाव जुड़े।</item>
+    </plurals>
 </resources>

@@ -42,11 +42,12 @@ class Repository(private val db: KhataDb) {
     val snapshot: Flow<Snapshot> = combine(
         listOf(
             dao.householdFlow(), dao.personsFlow(), dao.ratesFlow(), dao.daysFlow(),
-            dao.moneyFlow(), dao.settlementsFlow(), dao.recoveriesFlow(),
+            dao.moneyFlow(), dao.settlementsFlow(), dao.recoveriesFlow(), dao.householdsFlow(),
         )
     ) { arr ->
         val household = arr[0] as HouseholdEntity?
-        val persons = arr[1] as List<PersonEntity>
+        // Only the home being shown (US-20); people saved before any home existed belong to it too.
+        val persons = (arr[1] as List<PersonEntity>).filter { household == null || it.householdId == household.id }
         val rates = (arr[2] as List<RateRevisionEntity>).groupBy { it.personId }
         val days = (arr[3] as List<DayEntryEntity>).groupBy { it.personId }
         val money = (arr[4] as List<MoneyEntryEntity>).groupBy { it.personId }
@@ -65,6 +66,7 @@ class Repository(private val db: KhataDb) {
                     recoveries[it.id].orEmpty(),
                 )
             },
+            homes = arr[7] as List<HouseholdEntity>,
         )
     }
 
@@ -81,6 +83,33 @@ class Repository(private val db: KhataDb) {
         val id = householdId()
         val h = dao.household() ?: return
         dao.upsertHousehold(h.copy(id = id, name = name?.trim()?.ifBlank { null }, updatedAt = now()))
+    }
+
+    // ---------- Homes (US-20) ----------
+
+    /** Adds a home, such as the parents' house, and shows it. */
+    suspend fun addHousehold(name: String): String {
+        householdId() // the first home exists before the second
+        val t = now()
+        val h = HouseholdEntity(newId(), t, t, name = name.trim().ifBlank { null }, isDefault = true)
+        db.withTransaction {
+            dao.upsertHousehold(h)
+            dao.showHousehold(h.id, t)
+        }
+        return h.id
+    }
+
+    suspend fun showHousehold(id: String) = dao.showHousehold(id, now())
+
+    /** Removes a home with nobody in it, and shows another. The last home always stays. */
+    suspend fun removeHousehold(id: String): Boolean = db.withTransaction {
+        val homes = dao.allHouseholds().filter { it.deletedAt == null }
+        val h = homes.firstOrNull { it.id == id }
+        if (h == null || homes.size < 2 || dao.personCount(id) > 0) return@withTransaction false
+        val t = now()
+        dao.upsertHousehold(h.copy(deletedAt = t, updatedAt = t, isDefault = false))
+        if (h.isDefault || homes.none { it.isDefault && it.id != id }) dao.showHousehold(homes.first { it.id != id }.id, t)
+        true
     }
 
     // ---------- People ----------
@@ -320,6 +349,84 @@ class Repository(private val db: KhataDb) {
         dao.allHouseholds(), dao.allPersons(), dao.allRates(), dao.allDays(),
         dao.allMoney(), dao.allSettlements(), dao.allRecoveries(),
     )
+
+    /**
+     * Two phones, one khata, with no server: combines a file from the other phone with this one.
+     * Every row keeps whichever side changed it last (spec 2.10, last write wins by updatedAt), so
+     * deletes travel too, as they are soft. A home on this phone that never had anyone in it gives
+     * way to the other phone's homes, so a new phone joins the family's khata instead of getting
+     * an empty second home. Returns how many rows changed here.
+     */
+    suspend fun mergeData(incoming: BackupData): Int = db.withTransaction {
+        val local = exportData()
+        val t = now()
+        val shownBefore = dao.household()?.id
+        var changed = 0
+        fun <T> newer(inc: T, loc: T?, updated: (T) -> Long) = loc == null || updated(inc) > updated(loc)
+
+        val incomingHomes = incoming.households.filter { it.deletedAt == null }
+        if (incomingHomes.isNotEmpty()) {
+            val used = local.persons.map { it.householdId }.toSet()
+            local.households
+                .filter { it.deletedAt == null && it.id !in used && incoming.households.none { h -> h.id == it.id } }
+                .forEach { dao.upsertHousehold(it.copy(deletedAt = t, updatedAt = t, isDefault = false)) }
+        }
+        val homes = local.households.associateBy { it.id }
+        incoming.households.forEach { h ->
+            val l = homes[h.id]
+            if (newer(h, l) { it.updatedAt }) {
+                // Which home is shown stays this phone's own choice.
+                val row = h.copy(isDefault = l?.isDefault ?: false)
+                dao.upsertHousehold(row)
+                if (l == null || row.copy(updatedAt = l.updatedAt) != l) changed++
+            }
+        }
+        val persons = local.persons.associateBy { it.id }
+        incoming.persons.forEach { p ->
+            if (newer(p, persons[p.id]) { it.updatedAt }) { dao.upsertPerson(p); changed++ }
+        }
+        val rates = local.rates.associateBy { it.id }
+        val ratesByKey = local.rates.associateBy { it.personId to it.effectiveFrom }
+        incoming.rates.forEach { r ->
+            if (newer(r, rates[r.id] ?: ratesByKey[r.personId to r.effectiveFrom]) { it.updatedAt }) { dao.upsertRate(r); changed++ }
+        }
+        val days = local.days.associateBy { it.id }
+        val daysByKey = local.days.associateBy { it.personId to it.date }
+        incoming.days.forEach { d ->
+            // The same day marked on both phones has two ids; the later mark replaces the other row.
+            if (newer(d, days[d.id] ?: daysByKey[d.personId to d.date]) { it.updatedAt }) { dao.upsertDay(d); changed++ }
+        }
+        val money = local.money.associateBy { it.id }
+        incoming.money.forEach { m ->
+            if (newer(m, money[m.id]) { it.updatedAt }) { dao.upsertMoney(m); changed++ }
+        }
+        val recoveries = local.recoveries.associateBy { it.id }
+        incoming.recoveries.forEach { r ->
+            if (newer(r, recoveries[r.id]) { it.updatedAt }) { dao.upsertRecovery(r); changed++ }
+        }
+        val settlements = local.settlements.associateBy { it.id }
+        incoming.settlements.forEach { s ->
+            if (newer(s, settlements[s.id]) { it.updatedAt }) { dao.upsertSettlement(s); changed++ }
+        }
+        // The same month settled on both phones: keep the later settlement and undo the other one,
+        // with its salary payment and advance recoveries, so the month is paid once.
+        dao.allSettlements().filter { it.deletedAt == null }
+            .groupBy { it.personId to it.month }
+            .values.filter { it.size > 1 }
+            .forEach { same ->
+                same.sortedByDescending { it.updatedAt }.drop(1).forEach { loser ->
+                    dao.upsertSettlement(loser.copy(deletedAt = t, updatedAt = t))
+                    dao.paymentsOf(loser.id).forEach { dao.upsertMoney(it.copy(deletedAt = t, updatedAt = t)) }
+                    dao.recoveriesOf(loser.id).forEach { dao.upsertRecovery(it.copy(deletedAt = t, updatedAt = t)) }
+                }
+            }
+        val live = dao.allHouseholds().filter { it.deletedAt == null }
+        val show = live.firstOrNull { it.id == shownBefore }
+            ?: live.firstOrNull { h -> incomingHomes.any { it.id == h.id && it.isDefault } }
+            ?: live.firstOrNull()
+        show?.let { dao.showHousehold(it.id, t) }
+        changed
+    }
 
     suspend fun importData(data: BackupData) {
         db.withTransaction {

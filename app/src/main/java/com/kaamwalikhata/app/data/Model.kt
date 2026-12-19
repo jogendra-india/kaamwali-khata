@@ -103,6 +103,8 @@ data class PersonBundle(
 data class Snapshot(
     val household: HouseholdEntity?,
     val all: List<PersonBundle>,
+    /** Every home, oldest first; [household] is the one being shown. */
+    val homes: List<HouseholdEntity> = listOfNotNull(household),
 ) {
     val active: List<PersonBundle> get() = all.filter { !it.person.archived }
     val past: List<PersonBundle> get() = all.filter { it.person.archived }

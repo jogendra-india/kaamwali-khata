@@ -16,11 +16,21 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface KhataDao {
     // Household
-    @Query("SELECT * FROM household WHERE deletedAt IS NULL LIMIT 1")
+    // The home being shown is the one with isDefault set; the first home if none is.
+    @Query("SELECT * FROM household WHERE deletedAt IS NULL ORDER BY isDefault DESC, createdAt LIMIT 1")
     suspend fun household(): HouseholdEntity?
 
-    @Query("SELECT * FROM household WHERE deletedAt IS NULL LIMIT 1")
+    @Query("SELECT * FROM household WHERE deletedAt IS NULL ORDER BY isDefault DESC, createdAt LIMIT 1")
     fun householdFlow(): Flow<HouseholdEntity?>
+
+    @Query("SELECT * FROM household WHERE deletedAt IS NULL ORDER BY createdAt")
+    fun householdsFlow(): Flow<List<HouseholdEntity>>
+
+    @Query("UPDATE household SET isDefault = (id = :id), updatedAt = :t WHERE deletedAt IS NULL AND isDefault != (id = :id)")
+    suspend fun showHousehold(id: String, t: Long)
+
+    @Query("SELECT COUNT(*) FROM person WHERE householdId = :id AND deletedAt IS NULL")
+    suspend fun personCount(id: String): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertHousehold(h: HouseholdEntity)

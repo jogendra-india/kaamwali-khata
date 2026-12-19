@@ -87,7 +87,7 @@ fun TodayScreen(nav: Nav) {
     val settings = settingsState ?: return
     val today = remember { LocalDate.now() }
     if (snap.all.isEmpty()) {
-        Welcome(onAdd = nav::addPerson)
+        Welcome(snap, onAdd = nav::addPerson)
         return
     }
     var dateDay by rememberSaveable { mutableLongStateOf(today.toEpochDay()) }
@@ -125,6 +125,7 @@ fun TodayScreen(nav: Nav) {
                         }
                         MonthRing(recorded, month.lengthOfMonth())
                     }
+                    if (snap.homes.size >= 2) HomeChips(snap, Modifier.padding(top = 4.dp))
                     Spacer(Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Switcher(
@@ -245,12 +246,16 @@ private fun greeting(s: Settings): String {
 }
 
 @Composable
-private fun Welcome(onAdd: () -> Unit) {
+private fun Welcome(snap: Snapshot, onAdd: () -> Unit) {
     Column(
         Modifier.fillMaxSize().statusBarsPadding().padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        if (snap.homes.size >= 2) {
+            HomeChips(snap)
+            Spacer(Modifier.height(16.dp))
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("🧹", "🍳", "🚗", "🥛").forEach {
                 Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondaryContainer) {

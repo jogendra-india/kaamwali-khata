@@ -54,7 +54,7 @@ class StringsTest {
     @Test
     fun hindiTextHasNoEnglishWords() {
         // Brands and the one sample line in English on the language picker are allowed (AC-1).
-        val allowed = setOf("WhatsApp", "UPI", "PDF", "Android", "Google", "MITAO")
+        val allowed = setOf("WhatsApp", "UPI", "ID", "GPay", "PhonePe", "Paytm", "PDF", "Android", "Google", "MITAO")
         val bad = hi.values.filter { it.name != "lang_en_sample" }.flatMap { r ->
             r.texts.flatMap { t ->
                 Regex("[A-Za-z]{2,}").findAll(t.replace(Regex("%\\d+\\$[sd]"), "")).map { it.value }

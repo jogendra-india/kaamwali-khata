@@ -457,4 +457,24 @@
     <string name="upi_note">Pay for %1$s</string>
     <string name="upi_then_paid">Your UPI app opens with the amount filled in. Check it there, pay, then come back and tap Paid.</string>
     <string name="upi_no_app">No UPI app found on this phone.</string>
+    <string name="home_n">Home %1$d</string>
+    <string name="homes_title">Homes</string>
+    <string name="homes_help">Today, Month, reminders and the widget show the home picked here. Each home has its own helpers and slip name.</string>
+    <string name="homes_add">Add another home</string>
+    <string name="homes_add_body">For example your parents’ house. Its helpers are kept apart from this home’s.</string>
+    <string name="homes_name">Name of the home</string>
+    <string name="homes_add_button">Add</string>
+    <string name="homes_remove">Remove %1$s (it has nobody in it)</string>
+    <string name="family_title">Two phones, one khata</string>
+    <string name="family_body">Send your khata to your spouse’s phone, for example on WhatsApp. On that phone, open this screen and pick the file with “Add from the other phone”. What was changed on both phones is combined; where both changed the same thing, the later change is kept. Do this from time to time, both ways. On a new phone, add the file before adding anyone.</string>
+    <string name="family_send">Send to the other phone</string>
+    <string name="family_add">Add from the other phone</string>
+    <string name="family_send_text">Kaamwali Khata file. Open Kaamwali Khata, then Settings, Backup and restore, Add from the other phone, and pick this file.</string>
+    <string name="family_confirm">Combine this phone’s khata with the file from the other phone (%1$s)? Nothing on this phone is lost, except where the other phone changed the same thing later.</string>
+    <string name="family_combine">Combine</string>
+    <string name="family_nothing_new">Nothing new in that file.</string>
+    <plurals name="family_done">
+        <item quantity="one">Combined: %1$d change added.</item>
+        <item quantity="other">Combined: %1$d changes added.</item>
+    </plurals>
 </resources>

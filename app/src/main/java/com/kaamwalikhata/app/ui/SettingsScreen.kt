@@ -110,6 +110,7 @@ fun SettingsScreen(nav: Nav, onLanguage: (String) -> Unit, onLockTurnedOn: () ->
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+        snap?.let { HomesSection(it) }
 
         HorizontalDivider(Modifier.padding(vertical = 8.dp))
         SwitchRow(stringResource(R.string.set_evening), s.eveningOn, sub = ctx.timeText(s.eveningMinutes)) { on ->
@@ -287,6 +288,7 @@ fun BackupScreen(nav: Nav) {
     val scope = rememberCoroutineScope()
     val undo = LocalUndo.current
     var pending by remember { mutableStateOf<BackupData?>(null) }
+    var combine by remember { mutableStateOf<BackupData?>(null) }
 
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -315,12 +317,25 @@ fun BackupScreen(nav: Nav) {
         }
     }
 
+    val combiner = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val data = withContext(Dispatchers.IO) {
+                runCatching {
+                    val text = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) }
+                    BackupJson.decode(text)
+                }.getOrNull()
+            }
+            if (data == null) undo?.show(ctx.getString(R.string.import_bad)) else combine = data
+        }
+    }
+
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
             title = { Text(stringResource(R.string.backup_title)) },
             navigationIcon = { IconButton(onClick = nav::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.close)) } },
         )
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val last = settings?.lastExportAt ?: 0L
             Text(
                 if (last > 0) stringResource(R.string.backup_last, ctx.longDate(Instant.ofEpochMilli(last).atZone(ZoneId.systemDefault()).toLocalDate()))
@@ -336,7 +351,39 @@ fun BackupScreen(nav: Nav) {
                 onClick = { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             ) { Text(stringResource(R.string.import_)) }
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            Text(stringResource(R.string.family_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.family_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Button(
+                onClick = { scope.launch { FamilyShare.send(ctx, c.repo.exportData()) } },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) { Text(stringResource(R.string.family_send)) }
+            OutlinedButton(
+                onClick = { combiner.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) { Text(stringResource(R.string.family_add)) }
         }
+    }
+
+    combine?.let { data ->
+        val people = pluralStringResource(R.plurals.people, data.persons.count { it.deletedAt == null }, data.persons.count { it.deletedAt == null })
+        AlertDialog(
+            onDismissRequest = { combine = null },
+            title = { Text(stringResource(R.string.family_add)) },
+            text = { Text(stringResource(R.string.family_confirm, people)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    combine = null
+                    scope.launch {
+                        val n = c.repo.mergeData(data)
+                        Reminders.scheduleAll(ctx)
+                        undo?.show(if (n == 0) ctx.getString(R.string.family_nothing_new) else ctx.resources.getQuantityString(R.plurals.family_done, n, n))
+                    }
+                }) { Text(stringResource(R.string.family_combine)) }
+            },
+            dismissButton = { TextButton(onClick = { combine = null }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 
     pending?.let { data ->

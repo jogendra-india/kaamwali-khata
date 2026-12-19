@@ -3,4 +3,5 @@
     <cache-path name="slips" path="slips/" />
     <cache-path name="crash" path="crash/" />
     <cache-path name="recaps" path="recaps/" />
+    <cache-path name="share" path="share/" />
 </paths>

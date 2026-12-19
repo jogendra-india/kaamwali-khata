@@ -171,4 +171,42 @@ class RepositoryTest {
         repo.closeMonth(id, nov, 6000_00L, PayMode.CASH, today)
         assertFalse(repo.deletePerson(id))
     }
+
+    /** US-20: a second home keeps its own helpers; switching shows only that home's people. */
+    @Test
+    fun secondHomeKeepsItsOwnHelpers() = runBlocking {
+        val sunita = repo.addPerson(maid("Sunita"))
+        repo.setHouseholdName("Flat 402")
+        val first = repo.current().household!!.id
+        val parents = repo.addHousehold("Jaipur")
+        var snap = repo.current()
+        assertEquals(parents, snap.household!!.id)
+        assertEquals(2, snap.homes.size)
+        assertTrue(snap.all.isEmpty())
+        val ramu = repo.addPerson(maid("Ramu"))
+        assertEquals(listOf("Ramu"), repo.current().all.map { it.person.name })
+
+        repo.showHousehold(first)
+        snap = repo.current()
+        assertEquals("Flat 402", snap.household!!.name)
+        assertEquals(listOf(sunita), snap.all.map { it.id })
+        assertNull(snap.byId(ramu))
+
+        // A home with people can't be removed; an empty one can, and the other home is shown.
+        assertFalse(repo.removeHousehold(parents))
+        repo.showHousehold(parents)
+        assertTrue(repo.deletePerson(ramu))
+        assertTrue(repo.removeHousehold(parents))
+        snap = repo.current()
+        assertEquals(first, snap.household!!.id)
+        assertEquals(1, snap.homes.size)
+        assertFalse(repo.removeHousehold(first))
+
+        // Both homes travel in one backup.
+        repo.addHousehold("Jaipur again")
+        repo.addPerson(maid("Kamla"))
+        val back = BackupJson.decode(BackupJson.encode(repo.exportData(), 0L))
+        assertEquals(3, back.households.size)
+        assertEquals(setOf("Sunita", "Ramu", "Kamla"), back.persons.map { it.name }.toSet())
+    }
 }
