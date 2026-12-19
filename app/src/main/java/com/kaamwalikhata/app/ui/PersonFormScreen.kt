@@ -105,6 +105,7 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
     var offMask by rememberSaveable { mutableIntStateOf(p?.weeklyOffMask ?: 0) }
     var startDay by rememberSaveable { mutableStateOf(p?.startDate?.toLong() ?: today.toEpochDay()) }
     var phone by rememberSaveable { mutableStateOf(p?.phone.orEmpty()) }
+    var upi by rememberSaveable { mutableStateOf(p?.upiId.orEmpty()) }
     var photo by rememberSaveable { mutableStateOf(p?.photoUri) }
     var more by rememberSaveable { mutableStateOf(false) }
     var leaveHalves by rememberSaveable { mutableIntStateOf(p?.paidLeaveHalfDays ?: 4) }
@@ -126,7 +127,8 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
     val phoneDigits = normalisePhone(phone)
     val phoneOk = phone.isBlank() || phoneDigits != null
     val startOk = !start.isAfter(today.plusDays(30))
-    val valid = nameOk && role != null && amountOk && phoneOk && startOk
+    val upiOk = upi.isBlank() || Upi.normalise(upi) != null
+    val valid = nameOk && role != null && amountOk && phoneOk && startOk && upiOk
     val hasSettled = bundle?.settlements?.isNotEmpty() == true
     val amountChanged = bundle != null && paise != null && paise != oldAmount
     val firstOpen = bundle?.latestClosedMonth?.plusMonths(1)?.atDay(1)
@@ -295,6 +297,18 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                 modifier = Modifier.fillMaxWidth(),
             )
 
+            OutlinedTextField(
+                value = upi,
+                onValueChange = { upi = it.filter { ch -> !ch.isWhitespace() }.take(80) },
+                label = { Text(stringResource(R.string.field_upi)) },
+                placeholder = { Text("name@okaxis") },
+                singleLine = true,
+                isError = !upiOk,
+                supportingText = { Text(stringResource(if (upiOk) R.string.field_upi_help else R.string.err_upi)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
@@ -377,6 +391,7 @@ fun PersonFormScreen(nav: Nav, personId: String?) {
                     unit = unit, defaultQtyMilli = qtyMilli, weeklyOffMask = offMask, startDate = start,
                     phone = phoneDigits, photoUri = photo, paidLeaveHalfDays = if (payType == PayType.PER_UNIT) 0 else effectiveLeave,
                     cutPayForExtraLeave = cutLeave, payForOffDayWork = payOff, unmarkedCountsPresent = unmarked,
+                    upiId = Upi.normalise(upi),
                 )
                 scope.launch {
                     if (bundle == null) {

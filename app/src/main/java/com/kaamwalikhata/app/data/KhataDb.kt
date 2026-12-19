@@ -7,6 +7,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.room.RoomDatabase
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
@@ -126,7 +128,7 @@ interface KhataDao {
         HouseholdEntity::class, PersonEntity::class, RateRevisionEntity::class, DayEntryEntity::class,
         MoneyEntryEntity::class, SettlementEntity::class, AdvanceRecoveryEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class KhataDb : RoomDatabase() {
@@ -136,6 +138,15 @@ abstract class KhataDb : RoomDatabase() {
         const val NAME = "kaamwali-khata.db"
 
         fun build(context: Context): KhataDb =
-            Room.databaseBuilder(context, KhataDb::class.java, NAME).build()
+            Room.databaseBuilder(context, KhataDb::class.java, NAME).addMigrations(*MIGRATIONS).build()
+
+        /** 1 to 2: a helper's UPI ID, for paying from the Pay screen. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `person` ADD COLUMN `upiId` TEXT")
+            }
+        }
+
+        val MIGRATIONS = arrayOf(MIGRATION_1_2)
     }
 }

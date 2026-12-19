@@ -54,6 +54,7 @@ object BackupJson {
                 put("unmarkedCountsPresent", p.unmarkedCountsPresent); put("startDate", p.startDate)
                 putOpt("endDate", p.endDate); put("archived", p.archived); putOpt("phone", p.phone)
                 putOpt("photoUri", p.photoUri); put("sortOrder", p.sortOrder); putOpt("note", p.note)
+                putOpt("upiId", p.upiId)
             }
         }))
         o.put("rateRevision", JSONArray(d.rates.map { r ->
@@ -124,6 +125,7 @@ object BackupJson {
                     endDate = it.optIntOrNull("endDate"), archived = it.getBoolean("archived"),
                     phone = it.optStringOrNull("phone"), photoUri = it.optStringOrNull("photoUri"),
                     sortOrder = it.optInt("sortOrder", 0), note = it.optStringOrNull("note"),
+                    upiId = it.optStringOrNull("upiId"),
                 )
             },
             rates = list(o, "rateRevision") {

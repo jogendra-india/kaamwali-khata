@@ -134,6 +134,7 @@ fun PayScreen(nav: Nav, personId: String, month: YearMonth) {
                 FilterChip(selected = mode == PayMode.CASH, onClick = { mode = PayMode.CASH }, label = { Text(stringResource(R.string.mode_cash)) })
                 FilterChip(selected = mode == PayMode.UPI, onClick = { mode = PayMode.UPI }, label = { Text(stringResource(R.string.mode_upi)) })
             }
+            if (mode == PayMode.UPI) UpiPay(b.person.upiId, b.person.name, paid ?: 0L, month)
             val diff = payable - (paid ?: 0L)
             when {
                 paid == null -> {}
@@ -287,4 +288,31 @@ private fun Celebration(amount: Long, summary: String, stamp: String, chime: Boo
             }
         }
     }
+}
+
+/**
+ * With UPI picked: opens the user's UPI app with the helper's UPI ID and the amount filled in.
+ * The money moves only when the user approves it there; Paid then records it here.
+ */
+@Composable
+private fun UpiPay(upiId: String?, name: String, paise: Long, month: YearMonth) {
+    val ctx = LocalContext.current
+    if (upiId == null) {
+        Text(stringResource(R.string.upi_add_id, name), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    var noApp by remember { mutableStateOf(false) }
+    OutlinedButton(
+        enabled = paise > 0,
+        onClick = {
+            val note = ctx.getString(R.string.upi_note, ctx.monthYear(month))
+            noApp = !Upi.open(ctx, Upi.link(upiId, name, paise, note), ctx.getString(R.string.upi_choose))
+        },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+    ) { Text(stringResource(R.string.upi_pay, rupees(paise), upiId), maxLines = 2) }
+    Text(
+        stringResource(if (noApp) R.string.upi_no_app else R.string.upi_then_paid),
+        style = MaterialTheme.typography.bodySmall,
+        color = if (noApp) Khata.colors.absentInk else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }

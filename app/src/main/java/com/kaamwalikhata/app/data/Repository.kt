@@ -30,6 +30,7 @@ data class PersonForm(
     val cutPayForExtraLeave: Boolean,
     val payForOffDayWork: Boolean,
     val unmarkedCountsPresent: Boolean,
+    val upiId: String? = null,
 )
 
 class Repository(private val db: KhataDb) {
@@ -100,6 +101,7 @@ class Repository(private val db: KhataDb) {
             startDate = form.startDate.toDay(),
             phone = form.phone?.ifBlank { null },
             photoUri = form.photoUri,
+            upiId = form.upiId?.ifBlank { null },
             sortOrder = dao.maxSortOrder() + 1,
         )
         db.withTransaction {
@@ -128,6 +130,7 @@ class Repository(private val db: KhataDb) {
                     startDate = form.startDate.toDay(),
                     phone = form.phone?.ifBlank { null },
                     photoUri = form.photoUri,
+                    upiId = form.upiId?.ifBlank { null },
                 )
             )
             if (rateFrom != null) {

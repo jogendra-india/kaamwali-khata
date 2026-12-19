@@ -421,4 +421,14 @@
     <string name="widget_title">आज, %1$s</string>
     <string name="widget_empty">आज किसी का दिन नहीं है।</string>
     <string name="widget_unmarked">दर्ज नहीं</string>
+    <string name="recap_share">तस्वीर बनाकर भेजें</string>
+    <string name="field_upi">UPI ID (ज़रूरी नहीं)</string>
+    <string name="field_upi_help">ऐप से GPay, PhonePe या Paytm से पैसे देने के लिए</string>
+    <string name="err_upi">यह UPI ID नहीं लगती, जैसे name@okaxis</string>
+    <string name="upi_add_id">यहाँ से पैसे देने के लिए बदलें में %1$s की UPI ID जोड़ें।</string>
+    <string name="upi_pay">%2$s को %1$s दें</string>
+    <string name="upi_choose">किससे दें</string>
+    <string name="upi_note">%1$s की तनख्वाह</string>
+    <string name="upi_then_paid">आपका UPI ऐप रकम भरकर खुलेगा। वहाँ जाँचकर पैसे दें, फिर लौटकर दे दिया दबाएँ।</string>
+    <string name="upi_no_app">इस फ़ोन में कोई UPI ऐप नहीं मिला।</string>
 </resources>

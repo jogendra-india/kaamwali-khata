@@ -80,6 +80,7 @@ data class PersonEntity(
     val photoUri: String? = null,
     val sortOrder: Int = 0,
     val note: String? = null,
+    val upiId: String? = null,
 )
 
 @Entity(

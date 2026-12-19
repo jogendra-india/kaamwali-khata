@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -94,6 +96,26 @@ fun Recap(snap: Snapshot, settings: Settings, today: LocalDate) {
                         }
                     }
                 }
+                OutlinedButton(
+                    onClick = {
+                        val lines = buildList {
+                            came.forEach { (n, h) -> add(ctx.getString(R.string.recap_came, n, ctx.daysText(h))) }
+                            if (milkNow > 0) add(ctx.getString(R.string.recap_milk, ctx.qtyWithUnit(milkNow, QtyUnit.LITRE)))
+                        }
+                        RecapCard.share(
+                            ctx,
+                            RecapCard.Content(
+                                title = ctx.getString(R.string.recap_title) + " · " + ctx.monthYear(prev),
+                                headline = rupees(paid),
+                                sub = ctx.getString(R.string.recap_people, people),
+                                lines = lines,
+                                footer = ctx.getString(R.string.slip_footer),
+                            ),
+                            "recap-$prev",
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) { Text(stringResource(R.string.recap_share)) }
                 Spacer(Modifier.height(4.dp))
                 Row { Text("${page + 1} / ${cards.size}", style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) }
             }

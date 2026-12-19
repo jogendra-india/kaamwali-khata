@@ -44,6 +44,9 @@ import com.kaamwalikhata.app.ui.PayScreen
 import com.kaamwalikhata.app.ui.PersonScreen
 import com.kaamwalikhata.app.ui.ProvideUndo
 import com.kaamwalikhata.app.ui.SlipPdf
+import com.kaamwalikhata.app.ui.daysText
+import com.kaamwalikhata.app.ui.monthYear
+import com.kaamwalikhata.app.ui.qtyWithUnit
 import com.kaamwalikhata.app.ui.SlipScreen
 import com.kaamwalikhata.app.ui.slipModel
 import com.kaamwalikhata.app.notify.Reminders
@@ -172,6 +175,18 @@ class ScreenshotTest {
             val canvas = Canvas(page).apply { scale(2f, 2f) }
             SlipPdf.render(app, slip, canvas)
             File(dir, "pdf_slip_$lang.png").outputStream().use { page.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val l = Reminders.withLanguage(app, lang)
+            val card = com.kaamwalikhata.app.ui.RecapCard.render(
+                app,
+                com.kaamwalikhata.app.ui.RecapCard.Content(
+                    title = l.getString(R.string.recap_title) + " · " + l.monthYear(prev),
+                    headline = com.kaamwalikhata.app.ui.rupees(6500_00L),
+                    sub = l.getString(R.string.recap_people, l.resources.getQuantityString(R.plurals.people, 3, 3)),
+                    lines = listOf(l.getString(R.string.recap_came, "Sunita", l.daysText(50)), l.getString(R.string.recap_milk, l.qtyWithUnit(30_000, com.kaamwalikhata.app.data.QtyUnit.LITRE))),
+                    footer = l.getString(R.string.slip_footer),
+                ),
+            )
+            File(dir, "recap_card_$lang.png").outputStream().use { card.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
         assertTrue("Clipped text in $prefix$lang/$theme:\n" + clipped.joinToString("\n"), clipped.isEmpty())
         assertTrue("Buttons with no name for TalkBack in $prefix$lang/$theme:\n" + unnamed.joinToString("\n"), unnamed.isEmpty())

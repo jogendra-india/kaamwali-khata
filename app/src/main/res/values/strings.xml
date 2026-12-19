@@ -447,4 +447,14 @@
     <string name="widget_title">Today, %1$s</string>
     <string name="widget_empty">No one is due today.</string>
     <string name="widget_unmarked">Not marked</string>
+    <string name="recap_share">Share as picture</string>
+    <string name="field_upi">UPI ID (optional)</string>
+    <string name="field_upi_help">To pay her from the app with GPay, PhonePe or Paytm</string>
+    <string name="err_upi">This doesn’t look like a UPI ID, such as name@okaxis</string>
+    <string name="upi_add_id">Add %1$s’s UPI ID in Edit to pay from here.</string>
+    <string name="upi_pay">Pay %1$s to %2$s</string>
+    <string name="upi_choose">Pay with</string>
+    <string name="upi_note">Pay for %1$s</string>
+    <string name="upi_then_paid">Your UPI app opens with the amount filled in. Check it there, pay, then come back and tap Paid.</string>
+    <string name="upi_no_app">No UPI app found on this phone.</string>
 </resources>
