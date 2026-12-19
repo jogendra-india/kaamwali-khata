@@ -470,7 +470,7 @@
     <string name="family_send">Send to the other phone</string>
     <string name="family_add">Add from the other phone</string>
     <string name="family_send_text">Kaamwali Khata file. Open Kaamwali Khata, then Settings, Backup and restore, Add from the other phone, and pick this file.</string>
-    <string name="family_confirm">Combine this phone’s khata with the file from the other phone (%1$s)? Nothing on this phone is lost, except where the other phone changed the same thing later.</string>
+    <string name="family_confirm">Combine this phone’s khata with the file from the other phone (%1$s)? Everything on this phone stays, except where the other phone changed the same thing later.</string>
     <string name="family_combine">Combine</string>
     <string name="family_nothing_new">Nothing new in that file.</string>
     <plurals name="family_done">
